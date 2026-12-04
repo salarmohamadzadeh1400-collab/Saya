@@ -1,0 +1,1988 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>معمای ایران‌زمین</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one centred "kashi" panel over a vector girih night sky; header + credit always on top. Everything in rem so it scales cleanly up to 4K. */
+:root{
+  --night:#0a1a36;
+  --lapis:#132f63;
+  --lapis-2:#1c4384;
+  --turq:#2fb8b3;
+  --turq-deep:#147f80;
+  --saffron:#e9b443;
+  --plaster:#f4ede0;
+  --rose:#e2665c;
+  --text:#eef3fb;
+  --muted:#a4b8d6;
+  --line:rgba(164,184,214,.22);
+  --f-display:"Lalezar","Vazirmatn",Tahoma,sans-serif;
+  --f-body:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+html{font-size:clamp(15px, .62vw + 9px, 36px);height:100%}
+body{
+  background:linear-gradient(180deg,#4fb6ea 0%,#87ceeb 40%,#c4e9fb 100%) fixed;background-color:#87ceeb;color:var(--text);font-family:var(--f-body);
+  min-height:100%;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+*{box-sizing:border-box}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+
+/* background */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.sky svg{width:100%;height:100%;display:block}
+.sky::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 12%, rgba(255,255,255,.55), transparent 32%),
+             radial-gradient(ellipse at 82% 22%, rgba(255,255,255,.45), transparent 28%),
+             radial-gradient(ellipse at 50% 105%, rgba(255,255,255,.5), transparent 50%);}
+
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 1.5rem}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  max-width:64rem;width:100%;margin:0 auto;padding-block:1rem .5rem}
+.brand{font-family:var(--f-display);font-size:1.5rem;color:#0b2a55;text-shadow:0 1px 0 rgba(255,255,255,.6);letter-spacing:0;display:flex;align-items:center;gap:.55rem}
+.brand .star{width:1.6rem;height:1.6rem}
+.credit{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--muted);
+  border:1px solid var(--line);padding:.3rem .9rem;border-radius:999px;background:rgba(10,26,54,.55);backdrop-filter:blur(6px)}
+.credit b{color:var(--saffron);font-weight:700}
+.tools{display:flex;gap:.5rem}
+.ghost{background:rgba(10,26,54,.55);border:1px solid var(--line);border-radius:.6rem;padding:.35rem .8rem;font-size:.85rem;color:var(--muted)}
+.ghost:hover{color:var(--text);border-color:var(--turq)}
+
+main{flex:1;display:flex;justify-content:center;align-items:flex-start}
+.panel{width:100%;max-width:64rem;margin-top:1rem;position:relative;
+  background:linear-gradient(180deg, rgba(19,47,99,.92), rgba(12,30,64,.94));
+  border:1px solid rgba(47,184,179,.35);border-radius:1.4rem;
+  box-shadow:0 2rem 4rem rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  padding:clamp(1.25rem, 3vw, 2.75rem)}
+.panel::before{content:"";position:absolute;inset:.55rem;border-radius:1rem;border:1px dashed rgba(233,180,67,.25);pointer-events:none}
+
+/* start */
+.hero{text-align:center;display:grid;gap:.4rem;justify-items:center}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.6rem, 6vw, 4.6rem);line-height:1.15;margin:0;color:var(--plaster);
+  text-shadow:0 .2rem 0 var(--turq-deep), 0 .5rem 1.6rem rgba(47,184,179,.35);text-wrap:balance}
+.hero p{margin:0;color:var(--muted);max-width:34rem;text-wrap:balance}
+.designer{margin-top:.9rem;display:inline-flex;flex-direction:column;align-items:center;
+  padding:.6rem 1.6rem;border-radius:.9rem;border:1px solid rgba(233,180,67,.5);
+  background:linear-gradient(180deg, rgba(233,180,67,.16), rgba(233,180,67,.04))}
+.designer small{color:var(--muted);font-size:.8rem;letter-spacing:.02em}
+.designer strong{font-family:var(--f-display);font-weight:400;font-size:1.7rem;color:var(--saffron);line-height:1.3}
+
+.form{margin:2rem auto 0;max-width:36rem;display:grid;gap:1.4rem}
+.field label{display:block;font-weight:700;margin-bottom:.45rem}
+.field input{width:100%;font-size:1.25rem;padding:.75rem 1rem;border-radius:.8rem;border:2px solid var(--line);
+  background:rgba(10,26,54,.7);outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--turq)}
+.field .err{color:var(--rose);font-size:.85rem;min-height:1.4em;margin-top:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .95rem;border-radius:999px;border:1.5px solid var(--line);
+  background:rgba(10,26,54,.5);font-size:.95rem;color:var(--muted);transition:all .15s}
+.chip i{width:.6rem;height:.6rem;border-radius:2px;transform:rotate(45deg);background:var(--c);opacity:.45}
+.chip[aria-pressed="true"]{color:var(--text);border-color:var(--c);background:color-mix(in srgb, var(--c) 18%, transparent)}
+.chip[aria-pressed="true"] i{opacity:1}
+.catnote{color:var(--muted);font-size:.85rem;margin-top:.5rem}
+.cta{font-family:var(--f-display);font-size:1.6rem;font-weight:400;padding:.55rem 1.5rem;border:none;border-radius:.9rem;
+  color:var(--night);background:linear-gradient(180deg,#f3c862,var(--saffron));
+  box-shadow:0 .3rem 0 #a87a1c, 0 .8rem 1.6rem rgba(233,180,67,.25);transition:transform .1s, box-shadow .1s}
+.cta:active{transform:translateY(.2rem);box-shadow:0 .1rem 0 #a87a1c}
+.best{text-align:center;color:var(--muted);font-size:.9rem}
+
+/* game */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;flex-wrap:wrap}
+.player{display:flex;align-items:center;gap:.6rem;min-width:0}
+.avatar{width:2.4rem;height:2.4rem;flex:none;display:grid;place-items:center;font-family:var(--f-display);font-size:1.25rem;
+  color:var(--night);background:var(--turq);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.player span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12rem}
+.stats{display:flex;gap:1.2rem;font-variant-numeric:tabular-nums}
+.stat{display:grid;text-align:center;line-height:1.25}
+.stat small{color:var(--muted);font-size:.72rem}
+.stat b{font-size:1.3rem;font-family:var(--f-display);font-weight:400;color:var(--plaster)}
+.stat.score b{color:var(--saffron)}
+.progress{height:.4rem;border-radius:99px;background:rgba(255,255,255,.08);margin:1rem 0 1.4rem;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--turq),var(--saffron));border-radius:99px;transition:width .5s ease;margin-inline-start:auto}
+
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:.45rem;padding:.25rem .85rem;border-radius:.5rem;font-weight:700;font-size:.9rem;
+  color:var(--c);background:color-mix(in srgb, var(--c) 15%, transparent);border:1px solid color-mix(in srgb, var(--c) 45%, transparent)}
+.badge i{width:.55rem;height:.55rem;background:var(--c);transform:rotate(45deg)}
+.lives{display:flex;gap:.35rem;align-items:center;color:var(--muted);font-size:.8rem}
+.lives em{font-style:normal;margin-inline-end:.2rem}
+.life{width:.8rem;height:.8rem;transform:rotate(45deg);background:var(--rose);border-radius:2px;transition:all .3s}
+.life.off{background:transparent;border:1.5px solid rgba(226,102,92,.45)}
+.clue{font-size:clamp(1.15rem, 2.2vw, 1.55rem);font-weight:700;text-align:center;margin:1.2rem auto .4rem;max-width:44rem;text-wrap:balance;color:var(--plaster)}
+.count{text-align:center;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem 1.8rem;margin:1.4rem 0 1.2rem;direction:rtl}
+.word{display:flex;gap:.4rem;flex-wrap:nowrap}
+.tile{--s:min(3.6rem, calc((100vw - 64px) / 10.5));
+  width:var(--s);height:calc(var(--s) * 1.12);border-radius:.55rem;display:grid;place-items:center;
+  font-family:var(--f-display);font-size:calc(var(--s) * .62);line-height:1;padding-top:.08em;
+  border:none;position:relative;user-select:none}
+.tile.shown{color:var(--night);background:linear-gradient(160deg,#fbf6ec,var(--plaster) 55%,#e3d7c0);
+  box-shadow:inset 0 -.25rem 0 rgba(0,0,0,.12), 0 .25rem .6rem rgba(0,0,0,.3)}
+.tile.blank{background:rgba(10,26,54,.75);border:2px dashed rgba(164,184,214,.45);color:transparent}
+.tile.blank.active{border:2.5px solid var(--saffron);box-shadow:0 0 0 .3rem rgba(233,180,67,.18), 0 0 1.4rem rgba(233,180,67,.35);animation:glow 1.4s ease-in-out infinite}
+.tile.got{color:#fff;background:linear-gradient(160deg,#4fd3cd,var(--turq) 50%,var(--turq-deep));
+  box-shadow:inset 0 -.25rem 0 rgba(0,0,0,.18), 0 .25rem .7rem rgba(47,184,179,.35);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.tile.hinted{color:var(--night);background:linear-gradient(160deg,#f7d27c,var(--saffron) 55%,#c98e1d)}
+.tile.missed{color:#fff;background:linear-gradient(160deg,#ee8a82,var(--rose) 55%,#a8413a)}
+.tile.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-.35rem)}40%,80%{transform:translateX(.35rem)}}
+@keyframes glow{50%{box-shadow:0 0 0 .45rem rgba(233,180,67,.08), 0 0 2rem rgba(233,180,67,.5)}}
+
+.actions{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.btn{padding:.45rem 1.1rem;border-radius:.7rem;border:1.5px solid var(--line);background:rgba(10,26,54,.55);font-weight:700;font-size:.95rem;transition:all .15s}
+.btn:hover:not(:disabled){border-color:var(--turq);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn small{color:var(--muted);font-weight:500}
+
+.kbd{--cols:11;--gap:.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);direction:rtl;max-width:60rem;margin:0 auto}
+.key{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));aspect-ratio:1/1.05;min-width:0;padding-inline:0;border-radius:.65rem;border:none;font-family:var(--f-display);font-size:clamp(1.5rem, 3.4vw, 2.5rem);line-height:1;padding-top:.1em;
+  color:var(--text);background:linear-gradient(180deg,var(--lapis-2),var(--lapis));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 .2rem 0 #081530;transition:transform .08s, background .15s}
+.key:hover{background:linear-gradient(180deg,#2552a0,var(--lapis-2))}
+.key:active{transform:translateY(.15rem);box-shadow:0 .05rem 0 #081530}
+.key.good,.key.good:hover{background:linear-gradient(180deg,#2fb8b3,#147f80);color:#fff}
+.key.bad,.key.bad:hover{background:linear-gradient(180deg,#7a2f2a,#4d1d1a);color:rgba(255,255,255,.5)}
+.hintline{text-align:center;color:var(--muted);font-size:.78rem;margin-top:.8rem}
+
+/* result banner */
+.result{position:absolute;inset:auto 1rem 1rem;z-index:5;display:grid;justify-items:center;gap:.35rem;text-align:center;
+  padding:1.2rem 1rem 1.3rem;border-radius:1.1rem;border:1.5px solid var(--c, var(--turq));
+  background:linear-gradient(180deg, rgba(10,26,54,.97), rgba(19,47,99,.98));box-shadow:0 -1rem 3rem rgba(0,0,0,.5);
+  animation:rise .35s ease-out}
+.result h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:2rem;color:var(--c, var(--turq));line-height:1.3}
+.result .ans{font-family:var(--f-display);font-size:2.4rem;color:var(--plaster);line-height:1.3}
+.result p{margin:0;color:var(--muted)}
+@keyframes rise{from{transform:translateY(1.5rem);opacity:0}}
+
+/* end */
+.end{text-align:center;display:grid;gap:1rem;justify-items:center}
+.end h2{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);margin:0;line-height:1.3;color:var(--plaster);text-wrap:balance}
+.bigscore{font-family:var(--f-display);font-size:clamp(4rem,10vw,7rem);line-height:1;color:var(--saffron);text-shadow:0 .3rem 0 #8d6512}
+.summary{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.summary div{min-width:8rem;padding:.7rem 1rem;border-radius:.8rem;border:1px solid var(--line);background:rgba(10,26,54,.5);display:grid}
+.summary small{color:var(--muted);font-size:.8rem}
+.summary b{font-size:1.5rem;font-family:var(--f-display);font-weight:400}
+.recap{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-width:40rem}
+.recap span{padding:.15rem .7rem;border-radius:.4rem;font-size:.9rem;font-weight:700}
+.recap .ok{background:rgba(47,184,179,.18);color:#7fe0db}
+.recap .no{background:rgba(226,102,92,.16);color:#f2a29b}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+
+.foot{text-align:center;color:#0b2a55;font-size:.8rem;margin-top:1.4rem}
+.foot b{color:#8a5a00}
+
+/* difficulty */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.level{display:grid;gap:.1rem;justify-items:center;text-align:center;padding:.6rem .4rem;border-radius:.8rem;border:1.5px solid var(--line);
+  background:rgba(10,26,54,.5);color:var(--muted);transition:all .15s}
+.level b{font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.3}
+.level small{font-size:.75rem;line-height:1.5}
+.level[aria-pressed="true"]{color:var(--text);border-color:var(--c);background:color-mix(in srgb, var(--c) 18%, transparent)}
+.level[aria-pressed="true"] b{color:var(--c)}
+/* back + confirm */
+.backbtn{display:inline-flex;align-items:center;gap:.35rem}
+.backbtn svg{width:1rem;height:1rem}
+.confirm{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:1rem;border-radius:1.4rem;background:rgba(6,16,34,.78);backdrop-filter:blur(3px)}
+.confirm .box{max-width:24rem;width:100%;text-align:center;display:grid;gap:.8rem;padding:1.4rem 1.2rem;border-radius:1.1rem;
+  border:1.5px solid var(--saffron);background:linear-gradient(180deg,var(--lapis),#0c1e40);box-shadow:0 1.5rem 3rem rgba(0,0,0,.5)}
+.confirm h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.6rem;color:var(--plaster);line-height:1.4}
+.confirm p{margin:0;color:var(--muted);font-size:.9rem}
+.cta.sm{font-size:1.2rem;padding:.4rem 1.2rem}
+
+/* coins */
+.wallet{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:var(--saffron);font-variant-numeric:tabular-nums}
+.coin{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;flex:none;vertical-align:-.2em;
+  background:radial-gradient(circle at 35% 30%,#fff6c9 0 12%,#ffd54a 30%,#e9a316 70%,#b07208 100%);
+  box-shadow:inset 0 0 0 .1em #c98a10, 0 .08em .2em rgba(0,0,0,.35);position:relative}
+.coin::after{content:"";position:absolute;inset:28%;border-radius:50%;border:.08em solid rgba(150,95,0,.55)}
+.stat.coins b{color:#ffd54a;display:inline-flex;align-items:center;gap:.25rem;justify-content:center}
+.stat.coins.bump b{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.coinfly{position:fixed;z-index:30;pointer-events:none;width:1.6rem;height:1.6rem;font-size:1.6rem;
+  animation:fly .9s cubic-bezier(.5,-.3,.6,1) forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1;transform:translate(calc(var(--dx)*.1),-2rem) scale(1.1)}100%{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:.9}}
+.result .gain{display:inline-flex;align-items:center;gap:.4rem;font-weight:900;color:#ffd54a;font-size:1.15rem}
+/* picture clue */
+.pic{text-align:center;font-size:clamp(3rem,8vw,5rem);line-height:1.2;margin:1rem auto 0;padding:.6rem 1.4rem;width:max-content;max-width:100%;
+  border-radius:1rem;background:rgba(255,255,255,.07);border:1px dashed rgba(233,180,67,.45);letter-spacing:.15em;direction:ltr}
+.levels.two{grid-template-columns:repeat(2,1fr)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+
+@media (max-width:560px){
+  .credit.wallet{order:1;width:auto}
+  .credit{order:3;width:100%;justify-content:center}
+  .stats{gap:.8rem}
+  .key{border-radius:.5rem}
+}
+@media (max-width:760px){ .kbd{--cols:9;--gap:.4rem} }
+@media (max-width:480px){
+  .panel{padding:1.1rem .75rem}
+  .kbd{--cols:7;--gap:.38rem}
+  .key{font-size:1.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<div class="sky" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="girih" width="120" height="120" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.4">
+          <rect x="35" y="35" width="50" height="50"/>
+          <rect x="35" y="35" width="50" height="50" transform="rotate(45 60 60)"/>
+          <circle cx="60" cy="60" r="13"/>
+          <path d="M0 0L25 25M120 0L95 25M0 120L25 95M120 120L95 95"/>
+          <path d="M60 0V25M60 120V95M0 60H25M120 60H95"/>
+        </g>
+        <g fill="#ffffff" fill-opacity=".35">
+          <path d="M60 52l2.4 5.6L68 60l-5.6 2.4L60 68l-2.4-5.6L52 60l5.6-2.4z"/>
+          <circle cx="0" cy="0" r="3"/><circle cx="120" cy="0" r="3"/><circle cx="0" cy="120" r="3"/><circle cx="120" cy="120" r="3"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#girih)"/>
+  </svg>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="app" dir="rtl" lang="fa">
+  <header class="top">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><g fill="#2fb8b3"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="5" fill="#e9b443"/></svg>
+      معمای ایران‌زمین
+    </div>
+    <div class="credit">طراح بازی: <b>سالار محمدزاده</b></div>
+    <div class="credit wallet" title="کل سکه‌های تو"><span class="coin"></span><span id="wallet">۰</span> سکه</div>
+    <div class="tools">
+      <button class="ghost" id="muteBtn" type="button">صدا: روشن</button>
+      <button class="ghost" id="fsBtn" type="button">تمام‌صفحه</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section class="panel" id="startScreen">
+      <div class="hero">
+        <h1>معمای ایران‌زمین</h1>
+        <p>حرف‌های جاافتاده را پیدا کن! از شهرها و ورزش‌ها تا ضرب‌المثل‌ها، راهنمایی و رانندگی، بیماری‌ها، آلات موسیقی، مشاغل و حدس تصویر مشهورها. با هر پاسخ درست سکه جمع کن! <b id="total"></b> سؤال، با ترکیب تازه در هر دور.</p>
+        <div class="designer"><small>طراح بازی</small><strong>سالار محمدزاده</strong></div>
+      </div>
+      <form class="form" id="startForm" novalidate>
+        <div class="field">
+          <label for="playerName">نام شما چیست؟</label>
+          <input id="playerName" type="text" maxlength="24" autocomplete="off" placeholder="مثلاً: سارا">
+          <div class="err" id="nameErr"></div>
+        </div>
+        <div class="field">
+          <label>دسته‌ها را انتخاب کن</label>
+          <div class="chips" id="chips"></div>
+          <div class="catnote" id="catNote"></div>
+        </div>
+        <div class="field">
+          <label>جای خالی‌ها</label>
+          <div class="levels two" id="modes"></div>
+        </div>
+        <div class="field">
+          <label>تعداد سؤال در هر دور</label>
+          <div class="levels" id="lens"></div>
+        </div>
+        <div class="field">
+          <label>سطح بازی</label>
+          <div class="levels" id="levels"></div>
+        </div>
+        <button class="cta" type="submit">شروع بازی</button>
+        <div class="best" id="bestLine"></div>
+      </form>
+    </section>
+
+    <!-- GAME -->
+    <section class="panel" id="gameScreen" hidden>
+      <div class="hud">
+        <div class="player"><button class="ghost backbtn" id="backBtn" type="button" aria-label="بازگشت به منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>بازگشت</button><div class="avatar" id="avatar">س</div><span id="pName"></span></div>
+        <div class="stats">
+          <div class="stat"><small>سطح</small><b id="lvl"></b></div>
+          <div class="stat"><small>سؤال</small><b id="qNum">۱/۱۵</b></div>
+          <div class="stat"><small>زنجیره</small><b id="streak">۰</b></div>
+          <div class="stat coins" id="coinStat"><small>سکه</small><b><span class="coin"></span><span id="coins">۰</span></b></div>
+          <div class="stat score"><small>امتیاز</small><b id="score">۰</b></div>
+        </div>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+
+      <div class="qhead">
+        <span class="badge" id="badge"><i></i><span></span></span>
+        <div class="lives" id="lives"><em>فرصت</em></div>
+      </div>
+      <div class="pic" id="pic" hidden></div>
+      <div class="clue" id="clue"></div>
+      <div class="count" id="count"></div>
+      <div class="board" id="board"></div>
+
+      <div class="actions">
+        <button class="btn" id="hintBtn" type="button">راهنما <small>(یک حرف)</small></button>
+        <button class="btn" id="skipBtn" type="button">رد کردن</button>
+      </div>
+      <div class="kbd" id="kbd"></div>
+      <div class="hintline">با صفحه‌کلید فارسی هم می‌توانی تایپ کنی؛ هر حرفی که در جواب باشد، خودش در جای درستش ظاهر می‌شود.</div>
+
+      <div class="result" id="result" hidden>
+        <h3 id="rTitle"></h3>
+        <div class="ans" id="rAns"></div>
+        <p id="rMsg"></p>
+        <div class="gain" id="rGain" hidden><span class="coin"></span><span></span></div>
+        <button class="cta" id="nextBtn" type="button">سؤال بعد</button>
+      </div>
+
+      <div class="confirm" id="confirm" hidden>
+        <div class="box" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+          <h3 id="cTitle">برگردی به منو؟</h3>
+          <p>امتیاز این دور ذخیره نمی‌شود.</p>
+          <div class="row">
+            <button class="cta sm" id="cYes" type="button">بله، برگرد</button>
+            <button class="btn" id="cNo" type="button">ادامهٔ بازی</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section class="panel" id="endScreen" hidden>
+      <div class="end">
+        <h2 id="endTitle"></h2>
+        <div class="bigscore" id="endScore">۰</div>
+        <div class="summary">
+          <div><small>پاسخ درست</small><b id="endCorrect"></b></div>
+          <div><small>بهترین امتیاز</small><b id="endBest"></b></div>
+          <div><small>بلندترین زنجیره</small><b id="endStreak"></b></div>
+          <div><small>سکه‌های این دور</small><b id="endCoins" style="color:#ffd54a"></b></div>
+        </div>
+        <div class="recap" id="recap"></div>
+        <div class="row">
+          <button class="cta" id="againBtn" type="button">دوباره بازی کن</button>
+          <button class="btn" id="homeBtn" type="button">بازگشت به منو</button>
+        </div>
+        <div class="designer"><small>طراح بازی</small><strong>سالار محمدزاده</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="foot">ساخته‌شده با ❤ توسط <b>سالار محمدزاده</b></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data ---------- */
+const BANK = {
+  city:{label:"شهرها",color:"#2fb8b3",items:[
+    ["تبریز","مرکز آذربایجان شرقی؛ شهر بازار سرپوشیده و ائل‌گلی"],
+    ["شیراز","شهر حافظ و سعدی و باغ ارم"],
+    ["اصفهان","میدان نقش جهان و سی‌وسه‌پل در این شهر است"],
+    ["مشهد","مرکز خراسان رضوی و شهر حرم امام رضا"],
+    ["یزد","شهر بادگیرها، باقلوا و پشمک"],
+    ["کرمان","شهر باغ شازده ماهان، فرش و پسته"],
+    ["رشت","مرکز گیلان؛ شهر باران و میرزاقاسمی"],
+    ["همدان","شهر آرامگاه بوعلی سینا و غار علیصدر"],
+    ["کاشان","شهر گلاب‌گیری و خانهٔ طباطبایی‌ها"],
+    ["بندرعباس","بندر بزرگ کنار تنگهٔ هرمز"],
+    ["اهواز","شهر پل‌ها بر رود کارون"],
+    ["زنجان","شهر چاقوسازی؛ گنبد سلطانیه نزدیک آن است"],
+    ["قزوین","پایتخت صفویان پیش از اصفهان"],
+    ["ارومیه","مرکز آذربایجان غربی، کنار دریاچه‌ای شور"],
+    ["کرمانشاه","شهر طاق‌بستان و کتیبهٔ بیستون"],
+    ["سنندج","مرکز استان کردستان"],
+    ["گرگان","مرکز استان گلستان"],
+    ["ساری","مرکز استان مازندران"],
+    ["اردبیل","شهر آرامگاه شیخ صفی‌الدین؛ آبگرم سرعین نزدیک آن است"],
+    ["زاهدان","مرکز سیستان و بلوچستان"],
+    ["نیشابور","زادگاه خیام و عطار"],
+    ["تهران","پایتخت ایران و شهر برج میلاد"],
+    ["قم","شهر حرم حضرت معصومه و سوهان"],
+    ["آبادان","شهر پالایشگاه، کنار اروندرود"],
+    ["بیرجند","مرکز خراسان جنوبی"],
+    ["یاسوج","مرکز کهگیلویه و بویراحمد"],
+    ["خرم‌آباد","مرکز لرستان و قلعهٔ فلک‌الافلاک"]
+  ]},
+  province:{label:"استان‌ها",color:"#6fa8ff",items:[
+    ["گیلان","استانی شمالی که مرکزش رشت است"],
+    ["مازندران","مرکزش ساری است؛ کنار دریای خزر"],
+    ["فارس","مرکزش شیراز است؛ تخت جمشید در آن است"],
+    ["خوزستان","مرکزش اهواز است؛ سرزمین نخل و نفت"],
+    ["هرمزگان","مرکزش بندرعباس است؛ جزیرهٔ کیش در آن است"],
+    ["گلستان","مرکزش گرگان است"],
+    ["کردستان","مرکزش سنندج است"],
+    ["لرستان","مرکزش خرم‌آباد است"],
+    ["البرز","مرکزش کرج است"],
+    ["مرکزی","مرکزش اراک است"],
+    ["خراسان رضوی","مرکزش مشهد است"],
+    ["خراسان جنوبی","مرکزش بیرجند است"],
+    ["خراسان شمالی","مرکزش بجنورد است"],
+    ["آذربایجان شرقی","مرکزش تبریز است"],
+    ["آذربایجان غربی","مرکزش ارومیه است"],
+    ["سیستان و بلوچستان","مرکزش زاهدان است؛ در جنوب شرق ایران"],
+    ["چهارمحال و بختیاری","مرکزش شهرکرد است"],
+    ["کهگیلویه و بویراحمد","مرکزش یاسوج است"]
+  ]},
+  sport:{label:"ورزش‌ها",color:"#e9b443",items:[
+    ["فوتبال","توپ و دو دروازه؛ یازده بازیکن در هر تیم"],
+    ["کشتی","ورزش پهلوانی؛ غلامرضا تختی قهرمان آن بود"],
+    ["والیبال","زدن توپ از روی تور؛ شش بازیکن در هر تیم"],
+    ["بسکتبال","انداختن توپ در حلقه"],
+    ["تکواندو","هنر رزمی کره‌ای با ضربه‌های پا"],
+    ["شنا","ورزشی در استخر یا دریا"],
+    ["وزنه‌برداری","حسین رضازاده در آن قوی‌ترین مرد جهان شد"],
+    ["چوگان","بازی کهن ایرانی با اسب و چوب‌دستی"],
+    ["تنیس","راکت و توپ زرد روی زمین چمن یا خاک"],
+    ["کاراته","هنر رزمی ژاپنی با کمربندهای رنگی"],
+    ["هندبال","پرتاب توپ با دست به دروازه"],
+    ["اسکی","سُرخوردن روی برف در پیست دیزین"],
+    ["تیراندازی","نشانه‌گیری هدف با کمان یا تفنگ"],
+    ["بوکس","مشت‌زنی با دستکش در رینگ"],
+    ["ژیمناستیک","حرکات نمایشی روی بارفیکس و پارالل"],
+    ["کوهنوردی","صعود به قلهٔ دماوند"],
+    ["فوتسال","فوتبال سالنی پنج‌نفره"],
+    ["شطرنج","ورزش فکری با شاه و وزیر و اسب"],
+    ["جودو","هنر رزمی ژاپنی با فن‌های پرتاب حریف"],
+    ["سوارکاری","ورزشی با اسب و پرش از مانع"],
+    ["دوچرخه‌سواری","رکاب‌زدن در جاده یا کوهستان"],
+    ["دو و میدانی","«مادر ورزش‌ها» با دوها و پرش‌ها"]
+  ]},
+  first:{label:"نام ایرانی",color:"#f08bb8",items:[
+    ["رستم","پهلوان نامدار شاهنامه"],
+    ["سهراب","پسر رستم در شاهنامه"],
+    ["سیاوش","شاهزادهٔ بی‌گناه شاهنامه که از آتش گذشت"],
+    ["آرش","کمانگیری که با تیرش مرز ایران را تعیین کرد"],
+    ["کوروش","بنیان‌گذار شاهنشاهی هخامنشی"],
+    ["داریوش","شاه هخامنشی که ساخت تخت جمشید را آغاز کرد"],
+    ["تهمینه","همسر رستم و مادر سهراب"],
+    ["شیرین","معشوقهٔ فرهاد کوهکن"],
+    ["فرهاد","کوهکن عاشق شیرین"],
+    ["بهرام","پادشاه ساسانی که به شکار گور مشهور بود"],
+    ["کاوه","آهنگری که علیه ضحاک قیام کرد"],
+    ["بابک","نام پسرانه؛ قهرمان قیام خرمدینان"],
+    ["سالار","نام پسرانه به معنی سرور و فرمانده؛ نام کوچک طراح بازی!"],
+    ["نیلوفر","نام دخترانه؛ گلی که روی آب می‌روید"],
+    ["پریسا","نام دخترانه به معنی پری‌مانند"],
+    ["مهسا","نام دخترانه به معنی مانند ماه"],
+    ["یاسمن","نام دخترانه؛ گلی سپید و خوشبو"],
+    ["نسرین","نام دخترانه؛ گل نسترن سفید"],
+    ["آناهیتا","ایزدبانوی آب‌ها در ایران باستان"],
+    ["مریم","نام دخترانه؛ نام مادر عیسی"],
+    ["علی","نام پسرانه؛ امام اول شیعیان"],
+    ["محمد","پرکاربردترین نام پسرانه در ایران"],
+    ["رضا","نام پسرانه؛ امام هشتم شیعیان"],
+    ["زهرا","نام دخترانه؛ لقب حضرت فاطمه"]
+  ]},
+  last:{label:"نام خانوادگی",color:"#b18cff",items:[
+    ["محمدزاده","نام خانوادگی طراح همین بازی!"],
+    ["حسینی","نام خانوادگی رایج، برگرفته از نام امام سوم"],
+    ["محمدی","نام خانوادگی رایج، برگرفته از نام پیامبر اسلام"],
+    ["رضایی","نام خانوادگی رایج، برگرفته از نام امام هشتم"],
+    ["احمدی","نام خانوادگی رایج، از نام «احمد»"],
+    ["کریمی","منسوب به «کریم» به معنی بخشنده"],
+    ["موسوی","منسوب به امام موسی کاظم"],
+    ["جعفری","منسوب به امام جعفر صادق"],
+    ["تهرانی","یعنی اهل پایتخت ایران"],
+    ["شیرازی","یعنی اهل شهر حافظ و سعدی"],
+    ["اصفهانی","یعنی اهل شهر نقش جهان"],
+    ["تبریزی","لقب شمس، یار مولانا؛ اهل شهر ائل‌گلی"],
+    ["کرمانی","یعنی اهل شهر باغ شازده"],
+    ["یزدی","یعنی اهل شهر بادگیرها"],
+    ["رستمی","منسوب به پهلوان بزرگ شاهنامه"],
+    ["فردوسی","نام سرایندهٔ شاهنامه"],
+    ["صادقی","منسوب به «صادق» به معنی راستگو"],
+    ["قاسمی","منسوب به «قاسم»"],
+    ["نوری","منسوب به روشنایی"],
+    ["طاهری","منسوب به «طاهر» به معنی پاک"],
+    ["کاظمی","منسوب به «کاظم» یعنی فروبرندهٔ خشم"]
+  ]},
+  body:{label:"اعضای بدن",color:"#ff9a6b",items:[
+    ["چشم","با آن می‌بینیم"],
+    ["گوش","با آن می‌شنویم"],
+    ["بینی","با آن بو می‌کشیم"],
+    ["دهان","راه خوردن و حرف‌زدن"],
+    ["زبان","با آن مزه‌ها را می‌چشیم"],
+    ["دندان","بزرگسالان سی‌ودو عدد از آن دارند"],
+    ["قلب","تلمبهٔ خون در قفسهٔ سینه"],
+    ["مغز","فرمانده بدن، درون جمجمه"],
+    ["ریه","با آن نفس می‌کشیم"],
+    ["کبد","بزرگ‌ترین غدهٔ بدن؛ همان جگر"],
+    ["معده","غذا در آن گوارش می‌شود"],
+    ["کلیه","خون را تصفیه می‌کند"],
+    ["زانو","مفصل میان ران و ساق پا"],
+    ["آرنج","مفصل میانهٔ دست"],
+    ["انگشت","هر دست پنج تا از آن دارد"],
+    ["ناخن","روی نوک انگشتان می‌روید"],
+    ["ابرو","موهای کمانی بالای چشم"],
+    ["مژه","موهای لبهٔ پلک"],
+    ["پیشانی","بالای ابروها"],
+    ["گردن","سر را به تنه وصل می‌کند"],
+    ["شانه","کوله‌پشتی را روی آن می‌اندازیم"],
+    ["کمر","جای بستن کمربند"],
+    ["پاشنه","پشت کف پا"],
+    ["چانه","پایین‌ترین بخش صورت"],
+    ["استخوان","اسکلت از آن ساخته شده"],
+    ["پوست","بزرگ‌ترین عضو بدن"]
+  ]},
+  car:{label:"ماشین‌ها",color:"#ff6b8a",items:[
+    ["پیکان","خودروی ملی قدیمی ایران که از دههٔ چهل ساخته شد"],
+    ["پراید","خودروی کوچک و پرتعداد سایپا با اصالت کره‌ای"],
+    ["سمند","نخستین خودروی ملی ساخت ایران‌خودرو"],
+    ["دنا","سدان ایران‌خودرو که بر پایهٔ سمند ساخته شد"],
+    ["تیبا","خودروی کوچک ساخت سایپا"],
+    ["پژو","برند فرانسوی با نشان شیر؛ مدل ۲۰۶ در ایران پرطرفدار است"],
+    ["رنو","برند فرانسوی؛ مدل تندر ۹۰ در ایران ساخته شد"],
+    ["بنز","برند آلمانی با نشان ستارهٔ سه‌پر"],
+    ["پورشه","برند اسپرت آلمانی؛ مدل ۹۱۱ از آن است"],
+    ["فولکس واگن","برند آلمانی به معنی «خودروی مردم»؛ سازندهٔ قورباغه"],
+    ["تویوتا","خودروساز بزرگ ژاپنی؛ مدل کرولا و لندکروز"],
+    ["نیسان","برند ژاپنی؛ نام وانت آبی معروف در ایران"],
+    ["مزدا","برند ژاپنی؛ وانت دوکابین آن در ایران آشناست"],
+    ["هیوندای","برند کره‌ای؛ مدل سوناتا و النترا"],
+    ["کیا","برند کره‌ای؛ طراح اصلی پراید"],
+    ["فراری","خودروی اسپرت ایتالیایی با نشان اسب سیاه روی زمینهٔ زرد"],
+    ["لامبورگینی","خودروی اسپرت ایتالیایی با نشان گاو خشمگین"],
+    ["تسلا","خودروی برقی آمریکایی؛ ایلان ماسک مدیر آن است"],
+    ["فورد","خودروساز آمریکایی؛ مدل T نخستین خودروی تولید انبوه بود"],
+    ["شورولت","برند آمریکایی با نشان پاپیونی طلایی"],
+    ["جیپ","خودروی آفرود آمریکایی؛ نامش برای همهٔ شاسی‌بلندها رایج شد"],
+    ["رولزرویس","خودروی بسیار لوکس بریتانیایی با تندیس فرشته روی کاپوت"]
+  ]},
+  team:{label:"تیم‌های فوتبال",color:"#e53935",items:[
+    ["پرسپولیس","سرخ‌پوشان پایتخت"],
+    ["استقلال","آبی‌پوشان پایتخت"],
+    ["سپاهان","طلایی‌پوشان اصفهان"],
+    ["ذوب آهن","سبزپوشان اصفهان"],
+    ["تراکتور","تیم پرهوادار تبریز"],
+    ["فولاد","تیم خوزستانی که نامش یک فلز است"],
+    ["ملوان","تیم بندر انزلی؛ نامش یعنی دریانورد"],
+    ["رئال مادرید","کهکشانی‌های اسپانیا با ورزشگاه برنابئو"],
+    ["بارسلونا","تیم کاتالونیا با ورزشگاه نیوکمپ"],
+    ["منچستر یونایتد","شیاطین سرخ با ورزشگاه اولدترافورد"],
+    ["منچستر سیتی","آبی‌آسمانی‌های شهر منچستر"],
+    ["لیورپول","تیم سرخ‌پوش ورزشگاه آنفیلد"],
+    ["چلسی","آبی‌های لندن با ورزشگاه استمفوردبریج"],
+    ["آرسنال","توپچی‌های لندن"],
+    ["یوونتوس","بانوی پیر شهر تورین"],
+    ["میلان","سرخ و سیاه‌پوشان شهر میلان؛ روسونری"],
+    ["اینتر","آبی و مشکی‌پوشان میلان؛ نراتزوری"],
+    ["بایرن مونیخ","پرافتخارترین باشگاه آلمان؛ ورزشگاه آلیانس آرنا"],
+    ["دورتموند","زنبورهای زرد و سیاه آلمان"],
+    ["آژاکس","باشگاه پرافتخار آمستردام هلند"]
+  ]},
+  monument:{label:"آثار تاریخی",color:"#c9a26b",items:[
+    ["تخت جمشید","پایتخت تشریفاتی هخامنشیان نزدیک شیراز"],
+    ["پاسارگاد","محل آرامگاه کوروش بزرگ"],
+    ["نقش رستم","آرامگاه‌های صخره‌ای شاهان هخامنشی"],
+    ["بیستون","کتیبهٔ بزرگ داریوش نزدیک کرمانشاه"],
+    ["طاق بستان","سنگ‌نگاره‌های ساسانی در کرمانشاه"],
+    ["ارگ بم","بزرگ‌ترین بنای خشتی جهان در کرمان"],
+    ["چغازنبیل","زیگورات ایلامی در خوزستان"],
+    ["گنبد قابوس","بلندترین برج تمام‌آجری جهان در گلستان"],
+    ["سی و سه پل","پل تاریخی روی زاینده‌رود"],
+    ["عالی قاپو","کاخ صفوی روبه‌روی مسجد شیخ لطف‌الله"],
+    ["کاخ گلستان","کاخ قاجاری در تهران؛ ثبت جهانی شده"],
+    ["برج آزادی","نماد ورودی غرب تهران؛ ساخته‌شده در ۱۳۵۰"],
+    ["تخت سلیمان","آتشکدهٔ آذرگشسب در آذربایجان غربی"],
+    ["قلعه الموت","دژ حسن صباح در کوه‌های قزوین"],
+    ["منار جنبان","مناره‌هایی در اصفهان که با تکان یکی، دیگری هم می‌لرزد"],
+    ["اهرام","آرامگاه‌های سنگی فرعون‌ها در جیزهٔ مصر"],
+    ["دیوار چین","طولانی‌ترین سازهٔ دفاعی جهان"],
+    ["تاج محل","آرامگاه مرمرین سفید در آگرای هند"],
+    ["برج ایفل","نماد آهنی شهر پاریس"],
+    ["کولوسئوم","آمفی‌تئاتر بزرگ رم باستان"],
+    ["پترا","شهر صخره‌ای سرخ‌رنگ در اردن"],
+    ["ماچوپیچو","شهر اینکاها بر فراز کوه‌های پرو"]
+  ]},
+  math:{label:"مسائل ریاضی",color:"#4dd0e1",items:[
+    ["پنجاه و شش","حاصل ۷ × ۸ را با حروف بنویس"],
+    ["بیست و هفت","حاصل ۱۲ + ۱۵ را با حروف بنویس"],
+    ["بیست و پنج","حاصل ۱۰۰ ÷ ۴ را با حروف بنویس"],
+    ["هشتاد و یک","حاصل ۹ × ۹ را با حروف بنویس"],
+    ["سی و سه","حاصل ۵۰ − ۱۷ را با حروف بنویس"],
+    ["چهل و دو","حاصل ۶ × ۷ را با حروف بنویس"],
+    ["شصت","حاصل ۱۵ × ۴ را با حروف بنویس"],
+    ["صد و چهل و چهار","مربع عدد ۱۲ را با حروف بنویس"],
+    ["صد و بیست و یک","حاصل ۱۱ × ۱۱ را با حروف بنویس"],
+    ["هفت","جذر ۴۹ را با حروف بنویس"],
+    ["هشت","۲ به توان ۳ را با حروف بنویس"],
+    ["صد و هشتاد","مجموع زاویه‌های مثلث چند درجه است؟"],
+    ["سیصد و شصت","یک دور کامل دایره چند درجه است؟"],
+    ["مثلث","شکلی با سه ضلع"],
+    ["مربع","چهارضلعی با ضلع‌های برابر و زاویه‌های قائمه"],
+    ["قائمه","زاویهٔ نود درجه"],
+    ["حاده","زاویهٔ کمتر از نود درجه"],
+    ["منفرجه","زاویهٔ بزرگ‌تر از نود و کمتر از صدوهشتاد درجه"],
+    ["قطر","پاره‌خطی که از مرکز دایره می‌گذرد و دو سرش روی دایره است"],
+    ["شعاع","فاصلهٔ مرکز دایره تا محیط آن"],
+    ["عدد اول","عددی که فقط بر یک و خودش بخش‌پذیر است"],
+    ["کسر","عددی مثل یک‌دوم که صورت و مخرج دارد"]
+  ]},
+  poem:{label:"شعر و ادب",color:"#ffb74d",items:[
+    ["حافظ","لسان‌الغیب؛ مردم با دیوانش فال می‌گیرند"],
+    ["سعدی","سرایندهٔ گلستان و بوستان"],
+    ["فردوسی","سرایندهٔ شاهنامه"],
+    ["مولوی","سرایندهٔ مثنوی معنوی؛ همان مولانا"],
+    ["خیام","ریاضی‌دان و شاعر رباعیات"],
+    ["نظامی","شاعر گنجوی؛ سرایندهٔ لیلی و مجنون"],
+    ["عطار","سرایندهٔ منطق‌الطیر و داستان سیمرغ"],
+    ["رودکی","پدر شعر فارسی"],
+    ["پروین اعتصامی","بانوی شاعر و استاد مناظره‌های شعری"],
+    ["شهریار","شاعر تبریزی «حیدربابایه سلام»"],
+    ["سهراب سپهری","شاعر و نقاش «صدای پای آب»"],
+    ["فروغ فرخزاد","بانوی شاعر «تولدی دیگر»"],
+    ["نیما یوشیج","پدر شعر نو فارسی"],
+    ["شاملو","احمد ...؛ با نام شعری «الف. بامداد»"],
+    ["ناصرخسرو","شاعر و جهانگرد «سفرنامه»"],
+    ["جامی","شاعر هرات و سرایندهٔ هفت اورنگ"],
+    ["شاهنامه","حماسهٔ بزرگ ایران دربارهٔ رستم و سهراب"],
+    ["رباعی","قالب چهار مصراعی که خیام در آن نام‌آور است"],
+    ["غزل","قالب شعر عاشقانه که حافظ استاد آن است"],
+    ["مثنوی","قالبی که هر بیتش قافیهٔ جداگانه دارد"],
+    ["قافیه","کلمه‌های هم‌آوای پایان مصراع‌ها"],
+    ["بیت","دو مصراع کنار هم"]
+  ]},
+  singer:{label:"خواننده‌ها",color:"#ec407a",items:[
+    ["شجریان","محمدرضا ...؛ استاد آواز و صدای «ربنا»"],
+    ["همایون","پسر استاد شجریان و خوانندهٔ آواز"],
+    ["ناظری","شهرام ...؛ خوانندهٔ کرد آلبوم «گل صدبرگ»"],
+    ["افتخاری","علیرضا ...؛ خوانندهٔ آواز اهل اصفهان"],
+    ["بنان","غلامحسین ...؛ خوانندهٔ «الههٔ ناز»"],
+    ["مرضیه","بانوی خوانندهٔ آواز و ترانه در دهه‌های چهل و پنجاه"],
+    ["گوگوش","فائقه آتشین؛ بانوی پاپ ایران"],
+    ["هایده","خوانندهٔ زن پرآوازه؛ خواهر مهستی"],
+    ["مهستی","خوانندهٔ زن پرآوازه؛ خواهر هایده"],
+    ["ابی","ابراهیم حامدی؛ خوانندهٔ پاپ"],
+    ["داریوش","... اقبالی؛ خوانندهٔ پاپ با صدای غمگین"],
+    ["معین","ناصر زین‌العابدین؛ خوانندهٔ پاپ اهل اصفهان"],
+    ["ویگن","سلطان جاز ایران"],
+    ["فرهاد","... مهراد؛ خوانندهٔ «جمعه»"],
+    ["شادمهر","... عقیلی؛ خواننده و آهنگساز پاپ"],
+    ["یگانه","محسن ...؛ خوانندهٔ «بهت قول میدم»"],
+    ["چاوشی","محسن ...؛ خوانندهٔ پاپ‌راک با شعرهای مولانا"],
+    ["مایکل جکسون","سلطان پاپ و صاحب حرکت «مون‌واک»"],
+    ["شکیرا","خوانندهٔ کلمبیایی «واکا واکا» در جام جهانی ۲۰۱۰"],
+    ["ادل","خوانندهٔ بریتانیایی آهنگ «هلو»"],
+    ["پاواروتی","تنور ایتالیایی؛ یکی از «سه تنور»"]
+  ]},
+  music:{label:"موسیقی",color:"#9575cd",items:[
+    ["تار","ساز زهی ایرانی با کاسهٔ دوقلو"],
+    ["سه تار","ساز زهی ظریف که با وجود نامش چهار سیم دارد"],
+    ["سنتور","ساز ذوزنقه‌ای که با دو مضراب چوبی نواخته می‌شود"],
+    ["کمانچه","ساز زهی آرشه‌ای ایرانی"],
+    ["دف","ساز کوبه‌ای دایره‌ای با حلقه‌های فلزی"],
+    ["تنبک","ساز کوبه‌ای جامی‌شکل؛ همان ضرب"],
+    ["نی","ساز بادی که مثنوی با شکایتش آغاز می‌شود"],
+    ["عود","ساز زهی گلابی‌شکل؛ همان بربط"],
+    ["قانون","ساز زهی ذوزنقه‌ای که با انگشتانه نواخته می‌شود"],
+    ["سرنا","ساز بادی پرصدا در جشن‌های محلی، همراه دهل"],
+    ["ویولن","ساز آرشه‌ای غربی که زیر چانه گذاشته می‌شود"],
+    ["پیانو","ساز کلاویه‌دار با کلیدهای سیاه و سفید"],
+    ["گیتار","ساز شش‌سیم محبوب در پاپ و راک"],
+    ["شور","مادر دستگاه‌های موسیقی ایرانی"],
+    ["ماهور","دستگاه شاد و باشکوه موسیقی ایرانی"],
+    ["دستگاه","شور و ماهور و همایون هرکدام یک ... هستند"],
+    ["نت","علامت‌های نوشتن موسیقی؛ دو، ر، می، فا..."],
+    ["ارکستر","گروه بزرگ نوازندگان به رهبری رهبر"],
+    ["بتهوون","آهنگساز آلمانی که در ناشنوایی سمفونی نهم را ساخت"],
+    ["موتسارت","نابغهٔ اتریشی که از کودکی آهنگ می‌ساخت"],
+    ["باخ","آهنگساز آلمانی دوران باروک"]
+  ]},
+  film:{label:"فیلم",color:"#78909c",items:[
+    ["جدایی نادر از سیمین","فیلم اصغر فرهادی؛ نخستین اسکار سینمای ایران"],
+    ["فروشنده","دومین فیلم اسکاری اصغر فرهادی"],
+    ["بچه های آسمان","فیلم مجید مجیدی دربارهٔ یک جفت کفش"],
+    ["گاو","فیلم داریوش مهرجویی با بازی عزت‌الله انتظامی"],
+    ["طعم گیلاس","فیلم عباس کیارستمی برندهٔ نخل طلای کن"],
+    ["اجاره نشین ها","کمدی مهرجویی دربارهٔ ساختمانی رو به ویرانی"],
+    ["هامون","فیلم مهرجویی با بازی خسرو شکیبایی"],
+    ["مارمولک","کمدی کمال تبریزی با بازی پرویز پرستویی"],
+    ["آژانس شیشه ای","فیلم ابراهیم حاتمی‌کیا دربارهٔ گروگان‌گیری در یک آژانس"],
+    ["کیارستمی","عباس ...؛ کارگردان «طعم گیلاس»"],
+    ["فرهادی","اصغر ...؛ کارگردان برندهٔ دو اسکار"],
+    ["تایتانیک","فیلم جیمز کامرون دربارهٔ کشتی غرق‌شده"],
+    ["آواتار","فیلم کامرون دربارهٔ آدم‌های آبی‌پوست سیارهٔ پاندورا"],
+    ["پدرخوانده","فیلم کاپولا با بازی مارلون براندو"],
+    ["شیرشاه","انیمیشن دیزنی دربارهٔ بچه‌شیری به نام سیمبا"],
+    ["هری پاتر","پسر جادوگر عینکی با زخمی روی پیشانی"],
+    ["اسکار","مشهورترین جایزهٔ سینمای آمریکا"],
+    ["سیمرغ","جایزهٔ جشنوارهٔ فیلم فجر"],
+    ["کارگردان","کسی که ساخت فیلم را هدایت می‌کند"],
+    ["فیلمنامه","متن نوشته‌شدهٔ داستان و گفت‌وگوهای فیلم"]
+  ]},
+  geo:{label:"جغرافیا",color:"#66bb6a",items:[
+    ["دماوند","بلندترین قلهٔ ایران"],
+    ["خزر","بزرگ‌ترین دریاچهٔ جهان در شمال ایران"],
+    ["خلیج فارس","آب‌های جنوبی ایران"],
+    ["کارون","پرآب‌ترین رود ایران"],
+    ["زاگرس","رشته‌کوه بزرگ غرب ایران"],
+    ["البرز","رشته‌کوه شمال ایران که دماوند در آن است"],
+    ["لوت","دشتی در ایران که از گرم‌ترین نقاط زمین است"],
+    ["قشم","بزرگ‌ترین جزیرهٔ خلیج فارس"],
+    ["اورست","بلندترین قلهٔ جهان"],
+    ["هیمالیا","بلندترین رشته‌کوه جهان"],
+    ["نیل","رود بلندی که از مصر می‌گذرد"],
+    ["آمازون","بزرگ‌ترین جنگل بارانی جهان"],
+    ["صحرا","بزرگ‌ترین بیابان گرم جهان در شمال آفریقا"],
+    ["اقیانوس آرام","بزرگ‌ترین اقیانوس جهان"],
+    ["آسیا","بزرگ‌ترین و پرجمعیت‌ترین قاره"],
+    ["استوا","خط فرضی که زمین را به دو نیمکره تقسیم می‌کند"],
+    ["جزیره","خشکی‌ای که از هر طرف آب آن را احاطه کرده"],
+    ["آتشفشان","کوهی که گدازه بیرون می‌دهد"],
+    ["کویر","سرزمین خشک و نمکی مرکز ایران"],
+    ["جنگل","سرزمین پوشیده از درختان انبوه"],
+    ["قطب نما","ابزاری که جهت شمال را نشان می‌دهد"]
+  ]},
+  object:{label:"نام اشیا",color:"#a1887f",items:[
+    ["میز","روی آن غذا می‌خوریم یا می‌نویسیم"],
+    ["صندلی","روی آن می‌نشینیم"],
+    ["کتاب","صفحه‌هایی برای خواندن"],
+    ["مداد","با آن می‌نویسیم و پاک‌کن هم پاکش می‌کند"],
+    ["قیچی","با آن کاغذ را می‌بُریم"],
+    ["ساعت","زمان را نشان می‌دهد"],
+    ["یخچال","غذا را در آن سرد نگه می‌داریم"],
+    ["تلویزیون","با آن فیلم و اخبار تماشا می‌کنیم"],
+    ["چتر","زیر باران ما را خشک نگه می‌دارد"],
+    ["کلید","با آن قفل را باز می‌کنیم"],
+    ["آینه","خودمان را در آن می‌بینیم"],
+    ["جارو","با آن خانه را تمیز می‌کنیم"],
+    ["بالش","سرمان را هنگام خواب روی آن می‌گذاریم"],
+    ["لیوان","در آن آب می‌نوشیم"],
+    ["قاشق","با آن سوپ می‌خوریم"],
+    ["چنگال","همراه قاشق سر سفره است"],
+    ["عینک","برای بهتر دیدن به چشم می‌زنیم"],
+    ["سماور","در آن آب جوش برای چای آماده می‌کنیم"],
+    ["قوری","چای را در آن دم می‌کنیم"],
+    ["پنکه","در تابستان باد خنک می‌زند"],
+    ["اتو","چین‌وچروک لباس را صاف می‌کند"],
+    ["ترازو","با آن وزن چیزها را می‌سنجیم"],
+    ["فرش","کف خانه پهن می‌کنیم؛ نوع ایرانی‌اش مشهور است"]
+  ]},
+  actor:{label:"بازیگران",color:"#ffd54f",items:[
+    ["انتظامی","عزت‌الله ...؛ بازیگر فیلم «گاو»"],
+    ["نصیریان","علی ...؛ بازیگر پیشکسوت تئاتر و سینما"],
+    ["شکیبایی","خسرو ...؛ بازیگر «هامون» و «خانهٔ سبز»"],
+    ["پرستویی","پرویز ...؛ بازیگر «مارمولک»"],
+    ["عطاران","رضا ...؛ بازیگر و کارگردان کمدی"],
+    ["مدیری","مهران ...؛ سازندهٔ «پاورچین» و «قهوهٔ تلخ»"],
+    ["وثوقی","بهروز ...؛ بازیگر «قیصر»"],
+    ["شهاب حسینی","برندهٔ جایزهٔ بهترین بازیگر مرد جشنوارهٔ کن با «فروشنده»"],
+    ["پیمان معادی","بازیگر نقش نادر در «جدایی نادر از سیمین»"],
+    ["لیلا حاتمی","بازیگر «جدایی نادر از سیمین» و دختر علی حاتمی"],
+    ["علیدوستی","ترانه ...؛ بازیگر «فروشنده»"],
+    ["هدیه تهرانی","بازیگر فیلم «شوکران»"],
+    ["معتمدآریا","فاطمه ...؛ بازیگر «گیله‌وا»"],
+    ["فراهانی","گلشیفته ...؛ بازیگر ایرانی در سینمای جهان"],
+    ["گلزار","محمدرضا ...؛ بازیگر و نوازندهٔ پیشین گروه آریان"],
+    ["چاپلین","چارلی ...؛ ولگرد کوچک سینمای صامت با کلاه و عصا"],
+    ["دیکاپریو","لئوناردو ...؛ بازیگر «تایتانیک»"],
+    ["تام کروز","بازیگر مجموعهٔ «مأموریت غیرممکن»"],
+    ["آل پاچینو","بازیگر نقش مایکل در «پدرخوانده»"],
+    ["براندو","مارلون ...؛ بازیگر نقش دون ویتو در «پدرخوانده»"],
+    ["جکی چان","بازیگر رزمی‌کار و بدلکار هنگ‌کنگی"]
+  ]},
+  footballer:{label:"فوتبالیست‌ها",color:"#26a69a",items:[
+    ["علی دایی","شهریار فوتبال ایران با بیش از صد گل ملی"],
+    ["علی کریمی","جادوگر فوتبال ایران"],
+    ["علی پروین","سلطان؛ اسطورهٔ پرسپولیس"],
+    ["حجازی","ناصر ...؛ دروازه‌بان افسانه‌ای استقلال"],
+    ["عابدزاده","احمدرضا ...؛ «عقاب آسیا»"],
+    ["بیرانوند","علیرضا ...؛ دروازه‌بانی که پنالتی رونالدو را در جام جهانی گرفت"],
+    ["خداداد عزیزی","گلزن ایران مقابل استرالیا در ملبورن ۱۹۹۷"],
+    ["کریم باقری","هافبک پرسپولیس با شوت‌های دوردست"],
+    ["مهدوی کیا","مهدی ...؛ کاپیتان تیم ملی و بازیکن هامبورگ"],
+    ["نکونام","جواد ...؛ کاپیتان تیم ملی و بازیکن اوساسونا"],
+    ["طارمی","مهدی ...؛ مهاجم بوشهری تیم ملی"],
+    ["آزمون","سردار ...؛ مهاجمی که «مسی ایرانی» نامیده شد"],
+    ["مسی","ستارهٔ آرژانتینی قهرمان جام جهانی ۲۰۲۲"],
+    ["رونالدو","کریستیانو ...؛ ستارهٔ پرتغالی"],
+    ["نیمار","ستارهٔ برزیلی بارسلونا و پاری‌سن‌ژرمن"],
+    ["امباپه","مهاجم فرانسوی قهرمان جام جهانی ۲۰۱۸"],
+    ["مارادونا","اسطورهٔ آرژانتینی و گل «دست خدا»"],
+    ["پله","اسطورهٔ برزیلی با سه قهرمانی جام جهانی"],
+    ["زیدان","اسطورهٔ فرانسوی و سرمربی رئال مادرید"],
+    ["محمد صلاح","فرعون مصری لیورپول"],
+    ["هالند","مهاجم گلزن نروژی منچستر سیتی"],
+    ["رونالدینیو","جادوگر خندان برزیلی بارسلونا"]
+  ]},
+  history:{label:"تاریخ ایران",color:"#d4a373",items:[
+    ["کوروش","بنیان‌گذار شاهنشاهی هخامنشی و صاحب استوانهٔ معروف"],
+    ["داریوش","شاه هخامنشی سازندهٔ تخت جمشید و کتیبهٔ بیستون"],
+    ["هخامنشیان","نخستین شاهنشاهی بزرگ ایران به پایتختی پاسارگاد و تخت جمشید"],
+    ["ساسانیان","آخرین سلسلهٔ ایرانی پیش از اسلام"],
+    ["اشکانیان","سلسلهٔ پارتی که سال‌ها با رومیان جنگید"],
+    ["مادها","نخستین حکومت ایرانی با پایتختی هگمتانه"],
+    ["صفویان","سلسله‌ای که شاه اسماعیل بنیان گذاشت"],
+    ["قاجار","سلسله‌ای که آغامحمدخان بنیان گذاشت"],
+    ["افشاریان","سلسلهٔ نادرشاه"],
+    ["زندیه","سلسلهٔ کریم‌خان به پایتختی شیراز"],
+    ["نادرشاه","فاتح دهلی و آورندهٔ الماس کوه نور"],
+    ["شاه عباس","پادشاه صفوی که پایتخت را به اصفهان برد"],
+    ["امیرکبیر","صدراعظم ناصرالدین‌شاه و بنیان‌گذار دارالفنون"],
+    ["کریم خان","فرمانروای زند که خود را «وکیل‌الرعایا» نامید"],
+    ["مشروطه","انقلاب ۱۲۸۵ خورشیدی که به تشکیل نخستین مجلس انجامید"],
+    ["ستارخان","سردار ملی و قهرمان مشروطه در تبریز"],
+    ["بابک خرمدین","سردار ایرانی که سال‌ها در برابر عباسیان ایستادگی کرد"],
+    ["یعقوب لیث","بنیان‌گذار صفاریان که فارسی را زبان دربار کرد"],
+    ["آریوبرزن","سردار هخامنشی که در تنگه‌ای برابر اسکندر جنگید"],
+    ["اسکندر","فاتح مقدونی که تخت جمشید را به آتش کشید"],
+    ["دارالفنون","نخستین مدرسهٔ نوین ایران، ساخته‌شده در ۱۲۳۰ خورشیدی"],
+    ["تیسفون","پایتخت ساسانیان؛ طاق کسری در آن است"],
+    ["پاسارگاد","نخستین پایتخت هخامنشیان و آرامگاه کوروش"],
+    ["انوشیروان","پادشاه ساسانی ملقب به «دادگر»"],
+    ["سربداران","قیام خراسانیان علیه مغولان در سدهٔ هشتم هجری"]
+  ]},
+  politics:{label:"سیاسی",color:"#90a4ae",items:[
+    ["مجلس","نهاد قانون‌گذاری که نمایندگانش با رأی مردم انتخاب می‌شوند"],
+    ["انتخابات","فرایند رأی‌گیری برای برگزیدن نمایندگان یا رئیس‌جمهور"],
+    ["قانون اساسی","مهم‌ترین قانون یک کشور که ساختار حکومت را تعیین می‌کند"],
+    ["رئیس جمهور","بالاترین مقام اجرایی در نظام جمهوری"],
+    ["سازمان ملل","سازمان بین‌المللی تأسیس‌شده در ۱۹۴۵ با مقر نیویورک"],
+    ["شورای امنیت","رکن سازمان ملل با پنج عضو دائم"],
+    ["وتو","حق ویژهٔ پنج عضو دائم شورای امنیت برای رد قطعنامه"],
+    ["وزیر","سرپرست یک وزارتخانه در دولت"],
+    ["کابینه","مجموعهٔ وزیران یک دولت"],
+    ["سفیر","نمایندهٔ رسمی یک کشور در کشوری دیگر"],
+    ["سفارت","محل نمایندگی رسمی یک کشور در پایتخت کشوری دیگر"],
+    ["دموکراسی","حکومت مردم بر مردم"],
+    ["پارلمان","نام دیگر مجلس قانون‌گذاری در بسیاری از کشورها"],
+    ["حزب","تشکل سیاسی با برنامه و هدف مشترک"],
+    ["تحریم","محدودیت اقتصادی که کشورها علیه یکدیگر اعمال می‌کنند"],
+    ["دیپلماسی","هنر مذاکره و مدیریت روابط میان کشورها"],
+    ["رفراندوم","همه‌پرسی دربارهٔ یک موضوع مهم"],
+    ["اوپک","سازمان کشورهای صادرکنندهٔ نفت"],
+    ["ناتو","پیمان نظامی آتلانتیک شمالی"],
+    ["سنا","مجلس اعلای آمریکا با صد عضو"],
+    ["کاخ سفید","محل کار و اقامت رئیس‌جمهور آمریکا"],
+    ["کرملین","مقر قدرت در مسکو"],
+    ["اتحادیه اروپا","اتحاد سیاسی و اقتصادی کشورهای اروپایی با پول مشترک یورو"],
+    ["پایتخت","شهری که مرکز حکومت یک کشور است"],
+    ["شهردار","مدیر شهر که شورای شهر انتخابش می‌کند"]
+  ]},
+  fruit:{label:"میوه‌ها",color:"#ef5350",items:[
+    ["سیب","میوه‌ای که می‌گویند روزی یکی‌اش دکتر را دور می‌کند"],
+    ["انار","میوهٔ شب یلدا با دانه‌های یاقوتی"],
+    ["هندوانه","میوهٔ بزرگ تابستانی؛ بیرونش سبز و درونش سرخ"],
+    ["پرتقال","میوهٔ نارنجی پر از ویتامین ث؛ هم‌نام یک کشور"],
+    ["انگور","میوهٔ خوشه‌ای که کشمش از آن به دست می‌آید"],
+    ["گیلاس","میوهٔ قرمز جفتی که گوشوارهٔ بچه‌ها می‌شود"],
+    ["آلبالو","میوهٔ قرمز ترش برای پلو و مربا"],
+    ["زردآلو","میوهٔ نارنجی که خشکش را قیسی می‌گویند"],
+    ["هلو","میوهٔ کرک‌دار شیرین و آبدار"],
+    ["شلیل","هلوی بی‌کرک"],
+    ["انجیر","میوهٔ نرم و پردانه که خشکش هم خوردنی است"],
+    ["خرما","میوهٔ نخل؛ بم و جیرفت به آن مشهورند"],
+    ["موز","میوهٔ زرد خمیده، خوراک محبوب میمون‌ها"],
+    ["کیوی","میوهٔ کرکی قهوه‌ای با درون سبز؛ هم‌نام پرنده‌ای نیوزیلندی"],
+    ["توت فرنگی","میوهٔ قرمز کوچکی که دانه‌هایش بیرونش است"],
+    ["نارنگی","مرکبات کوچک زمستانی که راحت پوست کنده می‌شود"],
+    ["لیمو","مرکبات ترش برای سالاد و آبلیمو"],
+    ["گلابی","میوه‌ای به شکل قطره یا گیتار"],
+    ["خربزه","میوهٔ تابستانی گرمسار و مشهد، خویشاوند طالبی"],
+    ["طالبی","میوهٔ تابستانی نارنجی‌رنگ که شربتش معروف است"],
+    ["آناناس","میوهٔ استوایی با تاجی از برگ"],
+    ["آلو","میوه‌ای که خشکش در خورش آلو اسفناج می‌رود"],
+    ["ازگیل","میوهٔ قهوه‌ای پاییزی شمال که باید نرم شود تا خوردنی شود"],
+    ["نارگیل","میوهٔ سخت‌پوست استوایی با آب شیرین درونش"],
+    ["انبه","میوهٔ زرد استوایی و محبوب هندی‌ها"],
+    ["توت","میوهٔ درختی که برگش خوراک کرم ابریشم است"]
+  ]},
+  food:{label:"غذاها",color:"#ffa726",items:[
+    ["قورمه سبزی","خورش سبزی با لوبیا قرمز و لیمو عمانی"],
+    ["فسنجان","خورش گردو و رب انار"],
+    ["قیمه","خورش لپه با سیب‌زمینی سرخ‌کرده روی آن"],
+    ["آبگوشت","غذای سنتی که با گوشت‌کوب می‌کوبندش؛ همان دیزی"],
+    ["کباب","غذای سیخی گوشتی؛ کوبیده، برگ یا جوجه"],
+    ["زرشک پلو","پلو با زرشک، همراه همیشگی مرغ"],
+    ["باقالی پلو","پلو با باقالی و شوید، معمولاً با ماهیچه"],
+    ["ته چین","پلوی قالبی با ماست و زعفران و تهدیگ طلایی"],
+    ["آش رشته","آش با رشته و حبوبات و کشک؛ همان آش پشت پا"],
+    ["حلیم","صبحانهٔ زمستانی از گندم و گوشت با دارچین"],
+    ["کشک بادمجان","پیش‌غذا با بادمجان، کشک و نعناع داغ"],
+    ["میرزاقاسمی","غذای گیلانی با بادمجان کبابی، سیر و تخم‌مرغ"],
+    ["کوکو سبزی","غذای شب عید با سبزی و تخم‌مرغ"],
+    ["کله پاچه","صبحانهٔ پرانرژی از سر و پای گوسفند"],
+    ["دلمه","برگ مو یا فلفل پرشده با برنج و گوشت"],
+    ["کتلت","گوشت چرخ‌کرده و سیب‌زمینی سرخ‌شده در تابه"],
+    ["عدسی","صبحانهٔ گرم زمستانی با عدس"],
+    ["شله زرد","دسر نذری با برنج، زعفران و گلاب"],
+    ["املت","غذای سریع با گوجه‌فرنگی و تخم‌مرغ"],
+    ["شیرین پلو","پلوی مجلسی با خلال پوست پرتقال و بادام"],
+    ["بریانی","غذای مشهور اصفهانی با گوشت و نان سنگک"],
+    ["فلافل","گلوله‌های سرخ‌شدهٔ نخود؛ ساندویچ محبوب جنوب"],
+    ["پیتزا","غذای ایتالیایی با خمیر، پنیر و سس گوجه"],
+    ["سوشی","غذای ژاپنی با برنج و ماهی خام"],
+    ["ماکارونی","رشتهٔ ایتالیایی که ایرانی‌ها با تهدیگ سیب‌زمینی می‌پزند"]
+  ]},
+  cartoon:{label:"شخصیت‌های کارتونی",color:"#7e57c2",items:[
+    ["باب اسفنجی","اسفنج زردی که در خانه‌ای آناناسی زیر دریا زندگی می‌کند"],
+    ["میکی موس","موش معروف دیزنی با شلوارک قرمز"],
+    ["پینوکیو","عروسک چوبی که با هر دروغ دماغش دراز می‌شود"],
+    ["سیندرلا","دختری که لنگهٔ کفش بلورینش را جا گذاشت"],
+    ["سفیدبرفی","دختری که با هفت کوتوله زندگی می‌کرد"],
+    ["تام و جری","گربه و موشی که همیشه دنبال هم‌اند"],
+    ["پت و مت","دو همسایهٔ دست‌وپاچلفتی چکی"],
+    ["هایدی","دختر کوچک کوهستان‌های آلپ و پدربزرگش"],
+    ["حنا","«... دختری در مزرعه»؛ کارتون محبوب دههٔ شصت"],
+    ["سوباسا","کاپیتان ...؛ فوتبالیست کارتونی ژاپنی"],
+    ["شرک","غول سبز مهربان باتلاق"],
+    ["السا","ملکهٔ برفی انیمیشن «یخ‌زده»"],
+    ["پاپای","ملوانی که با خوردن اسفناج قوی می‌شود"],
+    ["گارفیلد","گربهٔ نارنجی تنبل و عاشق لازانیا"],
+    ["اسنوپی","سگ سفید و خیال‌پرداز چارلی براون"],
+    ["پلنگ صورتی","پلنگی بی‌صدا با آهنگی به‌یادماندنی"],
+    ["اسکوبی دو","سگ ترسوی گروه کارآگاهان نوجوان"],
+    ["دامبو","بچه‌فیلی که با گوش‌های بزرگش پرواز می‌کرد"],
+    ["بامبی","بچه‌آهوی معروف دیزنی"],
+    ["سیمپسون","خانوادهٔ زردپوست هومر و بارت"],
+    ["کلاه قرمزی","عروسک محبوب تلویزیون ایران و دوست پسرخاله"],
+    ["پو","خرس زرد عسل‌دوست جنگل صدجریب"],
+    ["بتمن","مرد خفاشی شهر گاتهام"],
+    ["گوفی","سگ دست‌وپاچلفتی و دوست میکی موس"]
+  ]},
+  english:{label:"زبان انگلیسی",color:"#29b6f6",items:[
+    ["سیب","ترجمهٔ فارسی کلمهٔ «Apple»"],
+    ["کتاب","ترجمهٔ فارسی کلمهٔ «Book»"],
+    ["آب","ترجمهٔ فارسی کلمهٔ «Water»"],
+    ["خورشید","ترجمهٔ فارسی کلمهٔ «Sun»"],
+    ["ماه","ترجمهٔ فارسی کلمهٔ «Moon»"],
+    ["خانه","ترجمهٔ فارسی کلمهٔ «House»"],
+    ["معلم","ترجمهٔ فارسی کلمهٔ «Teacher»"],
+    ["مدرسه","ترجمهٔ فارسی کلمهٔ «School»"],
+    ["دوست","ترجمهٔ فارسی کلمهٔ «Friend»"],
+    ["سگ","ترجمهٔ فارسی کلمهٔ «Dog»"],
+    ["گربه","ترجمهٔ فارسی کلمهٔ «Cat»"],
+    ["قرمز","ترجمهٔ فارسی کلمهٔ «Red»"],
+    ["آبی","ترجمهٔ فارسی کلمهٔ «Blue»"],
+    ["سبز","ترجمهٔ فارسی کلمهٔ «Green»"],
+    ["نان","ترجمهٔ فارسی کلمهٔ «Bread»"],
+    ["پنجره","ترجمهٔ فارسی کلمهٔ «Window»"],
+    ["درخت","ترجمهٔ فارسی کلمهٔ «Tree»"],
+    ["باران","ترجمهٔ فارسی کلمهٔ «Rain»"],
+    ["خوشحال","ترجمهٔ فارسی کلمهٔ «Happy»"],
+    ["مادر","ترجمهٔ فارسی کلمهٔ «Mother»"],
+    ["پدر","ترجمهٔ فارسی کلمهٔ «Father»"],
+    ["برادر","ترجمهٔ فارسی کلمهٔ «Brother»"],
+    ["خواهر","ترجمهٔ فارسی کلمهٔ «Sister»"],
+    ["صبح","ترجمهٔ فارسی کلمهٔ «Morning»"],
+    ["شب","ترجمهٔ فارسی کلمهٔ «Night»"],
+    ["صندلی","ترجمهٔ فارسی کلمهٔ «Chair»"],
+    ["پرنده","ترجمهٔ فارسی کلمهٔ «Bird»"],
+    ["ستاره","ترجمهٔ فارسی کلمهٔ «Star»"]
+  ]},
+  proverb:{label:"ضرب‌المثل ایرانی",color:"#ffca28",items:[
+    ["برفش","ضرب‌المثل: «هر که بامش بیش، … بیشتر»"],
+    ["دریا","ضرب‌المثل: «قطره قطره جمع گردد، وانگهی … شود»"],
+    ["ریسمان","ضرب‌المثل: «مارگزیده از … سیاه و سفید می‌ترسد»"],
+    ["برکت","ضرب‌المثل: «از تو حرکت، از خدا …»"],
+    ["پاییز","ضرب‌المثل: «جوجه را آخر … می‌شمارند»"],
+    ["خوش","ضرب‌المثل: «شاهنامه آخرش … است»"],
+    ["ابر","ضرب‌المثل: «ماه پشت … نمی‌ماند»"],
+    ["بسیار","ضرب‌المثل: «دست بالای دست … است»"],
+    ["صدا","ضرب‌المثل: «یک دست … ندارد»"],
+    ["شیطان","ضرب‌المثل: «عجله کار … است»"],
+    ["بهار","ضرب‌المثل: «با یک گل … نمی‌شود»"],
+    ["نان","ضرب‌المثل: «تا تنور گرم است باید … را چسباند»"],
+    ["باز","ضرب‌المثل: «کبوتر با کبوتر، باز با …»"],
+    ["نزدن","ضرب‌المثل: «سنگ بزرگ علامت … است»"],
+    ["دولا","ضرب‌المثل: «شترسواری … دولا نمی‌شود»"],
+    ["گنج","ضرب‌المثل: «نابرده رنج، … میسر نمی‌شود»"],
+    ["جماعت","ضرب‌المثل: «خواهی نشوی رسوا، همرنگ … شو»"],
+    ["دوستی","ضرب‌المثل: «دوری و …»"],
+    ["وقوع","ضرب‌المثل: «علاج واقعه را پیش از … باید کرد»"],
+    ["گردو","ضرب‌المثل: «هر گردی … نیست»"],
+    ["موش","ضرب‌المثل: «دیوار … دارد، موش هم گوش دارد»"],
+    ["دجله","ضرب‌المثل: «تو نیکی می‌کن و در … انداز»"],
+    ["کوزه","ضرب‌المثل: «کوزه‌گر از … شکسته آب می‌خورد»"]
+  ]},
+  traffic:{label:"راهنمایی و رانندگی",color:"#ef6c00",items:[
+    ["قرمز","رنگ چراغ راهنمایی که یعنی «بایست»"],
+    ["زرد","رنگ چراغ راهنمایی که یعنی «احتیاط، آماده توقف باش»"],
+    ["گواهینامه","مدرکی که بدون آن نباید رانندگی کرد"],
+    ["کمربند ایمنی","سرنشینان باید پیش از حرکت آن را ببندند"],
+    ["کلاه ایمنی","موتورسوار برای محافظت از سرش آن را می‌گذارد"],
+    ["پیاده‌رو","مسیر کنار خیابان که مخصوص عابران است"],
+    ["جریمه","مبلغی که برای تخلف رانندگی پرداخت می‌شود"],
+    ["سرعت‌گیر","برآمدگی روی آسفالت که خودروها را آهسته می‌کند"],
+    ["میدان","تقاطع دایره‌ای که خودروها دور آن می‌چرخند"],
+    ["بزرگراه","جادهٔ چندبانده و پرسرعت درون شهر"],
+    ["عوارضی","جایی در ورودی آزادراه که هزینهٔ عبور گرفته می‌شود"],
+    ["بوق","برای هشدار دادن به دیگران زده می‌شود"],
+    ["ترمز","پدالی که خودرو را آهسته یا متوقف می‌کند"],
+    ["سبقت","جلو زدن از خودروی دیگر؛ در پیچ ممنوع است"],
+    ["تصادف","برخورد خودروها با هم"],
+    ["راهنما","چراغ چشمک‌زنی که پیش از گردش به چپ یا راست روشن می‌شود"],
+    ["تابلو","علامت‌های کنار جاده که قانون یا هشدار را نشان می‌دهند"],
+    ["پلیس","مأموری که در چهارراه ترافیک را کنترل می‌کند"],
+    ["معاینه فنی","برگه‌ای که سلامت و آلایندگی خودرو را تأیید می‌کند"],
+    ["دوربین","ابزاری کنار جاده که تخلف سرعت را ثبت می‌کند"],
+    ["چهارراه","محل تقاطع دو خیابان"],
+    ["پارکینگ","جای مخصوص پارک کردن خودروها"]
+  ]},
+  disease:{label:"بیماری‌ها",color:"#e57373",items:[
+    ["سرماخوردگی","شایع‌ترین بیماری فصل سرما با آبریزش بینی و عطسه"],
+    ["آنفلوانزا","بیماری ویروسی فصلی با تب بالا؛ هر سال واکسن تازه دارد"],
+    ["دیابت","بیماری قند خون؛ گاهی با انسولین کنترل می‌شود"],
+    ["سرخک","بیماری ویروسی بسیار واگیر با دانه‌های قرمز روی پوست"],
+    ["آبله‌مرغان","بیماری کودکان با تاول‌های ریز و خارش‌دار"],
+    ["مالاریا","بیماری‌ای که پشهٔ آنوفل منتقل می‌کند"],
+    ["کرونا","ویروس همه‌گیری جهانی که از سال ۱۳۹۸ شیوع یافت"],
+    ["آسم","تنگی نفس و خس‌خس سینه؛ با اسپری کنترل می‌شود"],
+    ["میگرن","سردرد شدید و معمولاً یک‌طرفه"],
+    ["فشار خون","به آن «قاتل خاموش» می‌گویند"],
+    ["کم‌خونی","کمبود آهن یا هموگلوبین در خون"],
+    ["آلزایمر","فراموشی پیشرونده در سالمندان"],
+    ["سل","بیماری باکتریایی ریه؛ واکسن ب‌ث‌ژ از آن پیشگیری می‌کند"],
+    ["فلج اطفال","با قطرهٔ خوراکی از آن پیشگیری می‌شود"],
+    ["اوریون","بیماری ویروسی با تورم غدهٔ بناگوش"],
+    ["هپاتیت","التهاب کبد که بیشتر ویروسی است"],
+    ["آپاندیسیت","التهاب زائده‌ای در سمت راست شکم که با جراحی درمان می‌شود"],
+    ["آلرژی","حساسیت بدن به گرده، گردوغبار یا برخی غذاها"],
+    ["کزاز","عفونت خطرناکی که ممکن است از زخمِ میخ زنگ‌زده بیاید"],
+    ["پوکی استخوان","کاهش تراکم و شکنندگی استخوان‌ها"],
+    ["سرطان","رشد کنترل‌نشدهٔ سلول‌های بدن"]
+  ]},
+  instrument:{label:"آلات موسیقی",color:"#ab47bc",items:[
+    ["ترومپت","ساز بادی برنجی با سه پیستون"],
+    ["فلوت","ساز بادی که به‌صورت افقی نواخته می‌شود"],
+    ["ساکسیفون","ساز بادی فلزی با قمیش، محبوب در موسیقی جاز"],
+    ["آکاردئون","ساز دم‌دار و کلاویه‌دار که باز و بسته می‌شود"],
+    ["سازدهنی","ساز کوچک بادی که جلوی دهان گرفته می‌شود"],
+    ["درامز","مجموعهٔ طبل‌ها و سنج‌ها در گروه‌های راک و پاپ"],
+    ["چنگ","ساز زهی کهن و مثلثی‌شکل"],
+    ["دهل","طبل بزرگ محلی که همراه سرنا نواخته می‌شود"],
+    ["ویولنسل","نسخهٔ بزرگ ویولن که میان زانوها نواخته می‌شود"],
+    ["کلارینت","ساز بادی چوبی با یک قمیش"],
+    ["بالابان","ساز بادی آذری با قمیش دوزبانه"],
+    ["کرنا","ساز بادی بلند و بوقی‌شکل نقاره‌خانه‌ها"],
+    ["نقاره","طبل‌های جفتی که در نقاره‌خانهٔ حرم امام رضا نواخته می‌شود"],
+    ["رباب","ساز زهی کاسه‌دار با رویهٔ پوستی، رایج در سیستان"],
+    ["تنبور","ساز آیینی کردی با دستهٔ بلند"],
+    ["دوتار","ساز دوسیم خراسان و ترکمن‌صحرا"],
+    ["قیچک","ساز آرشه‌ای سیستان و بلوچستان"],
+    ["سنج","دو صفحهٔ فلزی که به هم کوبیده می‌شوند"],
+    ["زایلوفون","تیغه‌های چوبی که با چکش کوچک نواخته می‌شوند"],
+    ["ترومبون","ساز بادی برنجی با لولهٔ کشویی"],
+    ["ارگ","ساز کلاویه‌دار بزرگ با لوله‌های بلند در کلیساها"]
+  ]},
+  job:{label:"مشاغل",color:"#8d6e63",items:[
+    ["پزشک","بیماران را معاینه و درمان می‌کند"],
+    ["نانوا","در تنور نان می‌پزد"],
+    ["آتش‌نشان","آتش را خاموش می‌کند و جان مردم را نجات می‌دهد"],
+    ["خلبان","هواپیما را هدایت می‌کند"],
+    ["کشاورز","زمین را شخم می‌زند و گندم می‌کارد"],
+    ["نجار","با چوب میز و صندلی و در می‌سازد"],
+    ["آشپز","در آشپزخانهٔ رستوران غذا می‌پزد"],
+    ["خیاط","با چرخ و سوزن لباس می‌دوزد"],
+    ["پرستار","در بیمارستان از بیماران مراقبت می‌کند"],
+    ["مهندس","ساختمان و پل و ماشین را طراحی می‌کند"],
+    ["قصاب","گوشت می‌فروشد"],
+    ["آرایشگر","موی سر را کوتاه و مرتب می‌کند"],
+    ["دندانپزشک","دندان‌ها را پر و درمان می‌کند"],
+    ["وکیل","در دادگاه از موکلش دفاع می‌کند"],
+    ["قاضی","در دادگاه حکم صادر می‌کند"],
+    ["خبرنگار","خبر تهیه می‌کند و گزارش می‌دهد"],
+    ["عکاس","با دوربین عکس می‌گیرد"],
+    ["باغبان","از گل‌ها و درختان باغ مراقبت می‌کند"],
+    ["ماهیگیر","با تور و قلاب ماهی می‌گیرد"],
+    ["مکانیک","خودروی خراب را تعمیر می‌کند"],
+    ["داروساز","در داروخانه دارو آماده می‌کند"],
+    ["پستچی","نامه‌ها را به خانه‌ها می‌رساند"],
+    ["معمار","نقشهٔ ساختمان را طراحی می‌کند"]
+  ]},
+  famous:{label:"حدس تصویر مشهورها",color:"#26c6da",items:[
+    ["حافظ","شاعر شیرازی که با دیوانش فال می‌گیرند","🌹📖🔮"],
+    ["سعدی","سرایندهٔ گلستان و بوستان","🌷📗🌳"],
+    ["فردوسی","سرایندهٔ شاهنامه","📜🐎⚔️"],
+    ["مولانا","سرایندهٔ مثنوی معنوی","🌀🕊️📖"],
+    ["خیام","منجم و ریاضی‌دان نیشابوری؛ سرایندهٔ رباعیات","🔭🍇📐"],
+    ["ابن سینا","پزشک و فیلسوف؛ نویسندهٔ کتاب قانون","🩺📚⚕️"],
+    ["تختی","جهان‌پهلوان کشتی ایران","🤼‍♂️🏅💪"],
+    ["رضازاده","وزنه‌برداری که «قوی‌ترین مرد جهان» شد","🏋️‍♂️🥇🇮🇷"],
+    ["دایی","اسطورهٔ گلزنی تیم ملی ایران","⚽🥅🇮🇷"],
+    ["فرهادی","کارگردان ایرانی برندهٔ دو جایزهٔ اسکار","🎬🏆🏆"],
+    ["میرزاخانی","نخستین زن برندهٔ مدال فیلدز ریاضی","➗🏅👩‍🏫"],
+    ["شجریان","خسرو آواز ایران؛ خوانندهٔ «ربنا»","🎤🎶🌙"],
+    ["کوروش","شاه هخامنشی و صاحب منشور معروف","👑📜🏛️"],
+    ["انیشتین","فیزیک‌دان نظریهٔ نسبیت","🧠⚛️💡"],
+    ["نیوتن","کاشف قانون جاذبه با افتادن سیب","🍎🌳⬇️"],
+    ["ادیسون","مخترع لامپ برق","💡🔌⚙️"],
+    ["مسی","فوق‌ستارهٔ فوتبال آرژانتین","⚽🐐🇦🇷"],
+    ["رونالدو","فوق‌ستارهٔ فوتبال پرتغال با پیراهن شمارهٔ ۷","⚽7️⃣🇵🇹"],
+    ["چاپلین","کمدین سینمای صامت با کلاه و عصا","🎩🦯🎞️"],
+    ["شکسپیر","نمایشنامه‌نویس «بودن یا نبودن»","🎭💀📜"],
+    ["داوینچی","نقاش مونالیزا","🖼️🎨🙂"],
+    ["بتهوون","آهنگساز آلمانی که ناشنوا شد","🎹🎼🦻"]
+  ]}
+
+};
+/* ---------- harder questions ---------- */
+const HARD = {
+city:[
+["مراغه","شهر رصدخانه‌ای که خواجه نصیر طوسی بنا کرد"],
+["شوشتر","شهر سازه‌های آبی ثبت‌شده در فهرست جهانی"],
+["میبد","شهر نارین‌قلعه و سفال در استان یزد"],
+["دامغان","شهر مسجد تاریخانه و تپه‌حصار"],
+["بسطام","آرامگاه بایزید، عارف نامدار، در این شهر است"],
+["لاهیجان","نخستین شهر چای‌کاری ایران با شیطان‌کوه"],
+["ابیانه","روستای سرخ‌رنگ دامنهٔ کرکس"],
+["سبزوار","نام قدیمش بیهق بود"],
+["گناباد","شهری با قنات کهن قصبه"]],
+province:[
+["سمنان","استانی که شاهرود و گرمسار از شهرستان‌های آن‌اند"],
+["ایلام","استان مرزی غربی که دهلران و مهران در آن‌اند"],
+["قزوین","استانی که تاکستان و بوئین‌زهرا در آن‌اند"],
+["بوشهر","استانی که کنگان و عسلویه در آن‌اند"],
+["زنجان","استانی که غار کتله‌خور در آن است"],
+["همدان","استانی که ملایر و نهاوند در آن‌اند"],
+["اردبیل","استانی که مشگین‌شهر و خلخال در آن‌اند"],
+["کرمان","پهناورترین استان ایران"]],
+sport:[
+["کبدی","مهاجم این بازی باید در یک نفس حریف را لمس کند و برگردد"],
+["کرلینگ","سُراندن سنگ گرانیتی روی یخ و جارو کشیدن جلوی آن"],
+["بدمینتون","ورزش راکتی با توپ پردار"],
+["اسکواش","بازی راکتی که توپ را به دیوار روبه‌رو می‌کوبند"],
+["واترپلو","بازی گروهی با توپ و دروازه درون استخر"],
+["سپک تاکرا","والیبالی با پا که زادگاهش جنوب شرق آسیاست"],
+["شمشیربازی","فلوره، اپه و سابر سلاح‌های این رشته‌اند"],
+["قایقرانی","کانو و کایاک زیرمجموعهٔ این ورزش‌اند"],
+["پنج گانه","رشته‌ای المپیکی با نام «... مدرن» شامل شنا و شمشیربازی"],
+["ووشو","هنر رزمی چینی با دو بخش تالو و ساندا"]],
+first:[
+["رودابه","دختر مهراب کابلی و مادر رستم"],
+["فرانک","مادر فریدون در شاهنامه"],
+["گردآفرید","زن جنگاوری که در دژ سپید با سهراب جنگید"],
+["منیژه","دختر افراسیاب و دلدادهٔ بیژن"],
+["اسفندیار","شاهزادهٔ رویین‌تن شاهنامه"],
+["فرنگیس","همسر سیاوش و مادر کیخسرو"],
+["گودرز","پهلوان پیر شاهنامه و پدر گیو"],
+["کتایون","دختر قیصر روم و مادر اسفندیار"],
+["پشوتن","برادر خردمند اسفندیار"],
+["سودابه","نامادری سیاوش که به او تهمت زد"]],
+last:[
+["دهخدا","نام خانوادگی گردآورندهٔ بزرگ‌ترین لغت‌نامهٔ فارسی"],
+["معین","نام خانوادگی محمد، مؤلف فرهنگ شش‌جلدی فارسی"],
+["حسابی","نام خانوادگی استاد محمود، فیزیک‌دان ایرانی"],
+["قریب","نام خانوادگی دکتر محمد، پدر طب کودکان ایران"],
+["باغچه بان","نام خانوادگی بنیان‌گذار آموزش ناشنوایان ایران"],
+["رشدیه","نام خانوادگی بنیان‌گذار مدارس نوین در تبریز"],
+["فروزانفر","نام خانوادگی بدیع‌الزمان، مولوی‌پژوه بزرگ"],
+["زرین کوب","نام خانوادگی نویسندهٔ «دو قرن سکوت»"],
+["هشترودی","نام خانوادگی محسن، ریاضی‌دان نامدار"]],
+body:[
+["لوزالمعده","اندامی که انسولین ترشح می‌کند"],
+["طحال","اندامی در سمت چپ شکم که گلبول‌های فرسوده را از بین می‌برد"],
+["تیروئید","غدهٔ پروانه‌ای‌شکل جلوی گردن"],
+["هیپوفیز","غدهٔ نخودی‌شکل زیر مغز و فرمانده غده‌ها"],
+["مخچه","بخشی از دستگاه عصبی که تعادل را تنظیم می‌کند"],
+["دیافراگم","ماهیچهٔ اصلی تنفس"],
+["رکابی","کوچک‌ترین استخوان بدن در گوش میانی"],
+["قرنیه","پردهٔ شفاف جلوی چشم"],
+["شبکیه","لایه‌ای در ته چشم با سلول‌های حساس به نور"],
+["کشکک","استخوان گرد جلوی زانو"],
+["ترقوه","استخوان باریک میان جناغ و کتف"]],
+car:[
+["بوگاتی","سازندهٔ مدل‌های ویرون و شیرون"],
+["مازراتی","برند ایتالیایی با نشان نیزهٔ سه‌شاخه"],
+["سوبارو","برند ژاپنی با نشان خوشهٔ ستارگان پروین"],
+["اشکودا","خودروساز اهل جمهوری چک"],
+["سیتروئن","سازندهٔ فرانسوی ژیان"],
+["ولوو","برند سوئدی که کمربند سه‌نقطه‌ای را رایج کرد"],
+["آلفارومئو","برند میلانی با مار و صلیب سرخ در نشانش"],
+["داچیا","خودروساز رومانیایی زیرمجموعهٔ رنو"],
+["مک لارن","سازندهٔ بریتانیایی خودرو و تیم قدیمی فرمول یک"],
+["شاهین","سدان سایپا هم‌نام یک پرندهٔ شکاری"]],
+team:[
+["ناپولی","تیمی که مارادونا آن را قهرمان ایتالیا کرد"],
+["بنفیکا","باشگاه لیسبونی با ورزشگاه نور"],
+["سلتیک","تیم سبز و سفید گلاسگو"],
+["فاینورد","باشگاه پرهوادار شهر روتردام"],
+["سویا","پرافتخارترین تیم لیگ اروپا"],
+["پیکان","تیم فوتبال ایرانی هم‌نام خودرویی قدیمی"],
+["بوکا جونیورز","تیم بوئنوس‌آیرس با ورزشگاه لابومبونرا"],
+["گالاتاسرای","تیم استانبولی قهرمان جام یوفا در سال ۲۰۰۰"],
+["والنسیا","تیم اسپانیایی ملقب به «خفاش‌ها»"],
+["نساجی","تیم فوتبال شهر قائم‌شهر"]],
+monument:[
+["کعبه زرتشت","برج سنگی مکعبی روبه‌روی آرامگاه‌های نقش رستم"],
+["آناهیتا","نیایشگاه سنگی کنگاور منسوب به ایزدبانوی آب"],
+["فلک الافلاک","دژ ساسانی بر تپه‌ای در دل خرم‌آباد"],
+["گنبد سلطانیه","آرامگاه الجایتو با یکی از بزرگ‌ترین گنبدهای آجری"],
+["شهر سوخته","محوطهٔ باستانی سیستان که چشم مصنوعی کهن در آن یافت شد"],
+["تپه سیلک","محوطهٔ هزاران‌ساله در کاشان"],
+["قلعه رودخان","دژ پلکانی در جنگل‌های فومن"],
+["آنگکور وات","مجموعه‌معبد عظیم کامبوج"],
+["استون هنج","حلقهٔ سنگ‌های ایستاده در انگلستان"],
+["الحمرا","کاخ سرخ مسلمانان در غرناطه"]],
+math:[
+["صد و شصت و نه","مربع عدد سیزده را با حروف بنویس"],
+["دویست و شانزده","شش به توان سه را با حروف بنویس"],
+["هفده","جذر دویست و هشتاد و نه را با حروف بنویس"],
+["هزار و بیست و چهار","دو به توان ده را با حروف بنویس"],
+["صد و بیست","حاصل فاکتوریل پنج را با حروف بنویس"],
+["سیزده","عدد بعدی دنبالهٔ ۱، ۱، ۲، ۳، ۵، ۸ را با حروف بنویس"],
+["وتر","بلندترین ضلع مثلث قائم‌الزاویه"],
+["میانه","پاره‌خطی از رأس مثلث تا وسط ضلع روبه‌رو"],
+["ذوزنقه","چهارضلعی با دست‌کم یک جفت ضلع موازی که متوازی‌الاضلاع نیست"],
+["لگاریتم","عمل وارون توان‌رسانی"],
+["مشتق","آهنگ تغییر لحظه‌ای یک تابع"],
+["مماس","خطی که دایره را فقط در یک نقطه لمس می‌کند"],
+["سی و شش","مجموع عددهای یک تا هشت را با حروف بنویس"]],
+poem:[
+["سنایی","سرایندهٔ «حدیقة‌الحقیقه»"],
+["خاقانی","سرایندهٔ قصیدهٔ «ایوان مدائن»"],
+["منوچهری","شاعر طبیعت‌گرای دامغانی"],
+["انوری","قصیده‌سرای ابیوردی دربار سلجوقی"],
+["صائب تبریزی","نامدارترین غزل‌سرای سبک هندی"],
+["عبید زاکانی","سرایندهٔ «موش و گربه»"],
+["وحشی بافقی","سرایندهٔ «فرهاد و شیرین» ناتمام اهل بافق"],
+["اخوان ثالث","سرایندهٔ شعر «زمستان»"],
+["بیهقی","تاریخ‌نگار نثرنویس دربار غزنوی"],
+["کلیله و دمنه","کتاب حکایت‌های جانوران با ترجمهٔ نصرالله منشی"],
+["قابوس نامه","اندرزنامهٔ عنصرالمعالی برای پسرش"],
+["ایهام","آرایهٔ واژه‌ای با دو معنی دور و نزدیک"],
+["قصیده","قالب بلند مدح با مطلع هم‌قافیه"]],
+singer:[
+["قوامی","حسین ...؛ خوانندهٔ «تو ای پری کجایی»"],
+["قربانی","علیرضا ...؛ خوانندهٔ تیتراژ «مدار صفر درجه»"],
+["عقیلی","سالار ...؛ خوانندهٔ «ایران جوان»"],
+["دلکش","بانوی خوانندهٔ مازندرانی‌تبار با نام اصلی عصمت باقرپور"],
+["قمرالملوک","نخستین بانویی که در ایران کنسرت عمومی داد"],
+["محمد نوری","خوانندهٔ «جان مریم»"],
+["پریسا","بانوی آواز ایرانی و شاگرد محمود کریمی"],
+["فریدی مرکوری","خوانندهٔ اصلی گروه کوئین"],
+["ام کلثوم","ستارهٔ شرق؛ بانوی آواز مصر"]],
+music:[
+["ردیف","مجموعهٔ مرتب گوشه‌های موسیقی ایرانی"],
+["گوشه","کوچک‌ترین قطعهٔ ملودیک درون یک دستگاه"],
+["چهارگاه","دستگاه حماسی و پهلوانی که نامش پس از «سه‌گاه» با عدد بعدی می‌آید"],
+["راست پنج گاه","کم‌اجراترین دستگاه از هفت دستگاه"],
+["بیات ترک","آوازی از متعلقات شور که اذان معروفی در آن خوانده شده"],
+["چهارمضراب","قطعهٔ سازی تند با پایهٔ تکرارشونده"],
+["پیش درآمد","قطعهٔ ضربی آغاز اجرا که درویش‌خان رواج داد"],
+["ویوالدی","آهنگساز «چهار فصل»"],
+["شوپن","آهنگساز لهستانی شیفتهٔ پیانو"],
+["چایکوفسکی","آهنگساز «دریاچهٔ قو»"],
+["صبا","ابوالحسن ...؛ استاد بزرگ ویولن و سه‌تار"]],
+film:[
+["ناخدا خورشید","اقتباس ناصر تقوایی از رمانی از همینگوی"],
+["دونده","فیلم امیر نادری دربارهٔ پسرکی در جنوب"],
+["بادکنک سفید","نخستین فیلم بلند جعفر پناهی"],
+["رنگ خدا","فیلم مجید مجیدی دربارهٔ پسری نابینا"],
+["مادر","فیلم علی حاتمی با بازی رقیه چهره‌آزاد"],
+["دلشدگان","فیلم علی حاتمی دربارهٔ سفر گروهی نوازنده به فرنگ"],
+["کمال الملک","فیلم علی حاتمی دربارهٔ نقاش دربار قاجار"],
+["هزاردستان","سریال علی حاتمی با شخصیت رضا خوشنویس"],
+["کازابلانکا","فیلم کلاسیک با بازی همفری بوگارت و اینگرید برگمن"],
+["سرگیجه","فیلم هیچکاک با بازی جیمز استوارت و کیم نواک"],
+["تلقین","فیلم کریستوفر نولان دربارهٔ دزدی از رؤیاها"],
+["کوروساوا","کارگردان «هفت سامورایی»"]],
+geo:[
+["سبلان","آتشفشان خاموشی با دریاچه‌ای بر قله در شمال غرب"],
+["تفتان","آتشفشان نیمه‌فعال جنوب شرق ایران"],
+["هامون","دریاچهٔ فصلی سیستان"],
+["سفیدرود","رودی که از پیوستن قزل‌اوزن و شاهرود پدید می‌آید"],
+["بایکال","ژرف‌ترین دریاچهٔ جهان"],
+["ماریانا","ژرف‌ترین درازگودال اقیانوسی"],
+["آتاکاما","بیابان بسیار خشک شیلی"],
+["گرینلند","بزرگ‌ترین جزیرهٔ جهان"],
+["کلیمانجارو","بلندترین قلهٔ آفریقا"],
+["دانوب","رودی که از وین و بوداپست می‌گذرد"],
+["قزاقستان","بزرگ‌ترین کشور محصور در خشکی"],
+["اولان باتور","پایتخت مغولستان"],
+["کانبرا","پایتخت استرالیا"]],
+object:[
+["اسطرلاب","ابزار کهن اخترشناسان برای سنجش ارتفاع ستارگان"],
+["هاون","ظرفی که با دسته در آن می‌کوبند"],
+["غربال","وسیلهٔ سوراخ‌دار برای جدا کردن دانه از خاشاک"],
+["دوک","ابزار چرخان نخ‌ریسی"],
+["پرگار","ابزار دوپایه برای کشیدن دایره"],
+["فانوس","چراغ دستی شیشه‌دار قدیمی"],
+["آفتابه","ظرف لوله‌دار آب که همراه لگن می‌آمد"],
+["منقل","ظرف نگهداری زغال گداخته"],
+["دماسنج","وسیله‌ای که سلسیوس درجه‌بندی‌اش را بنا نهاد"],
+["فشارسنج","ابزاری که توریچلی نخستین نمونه‌اش را ساخت"]],
+actor:[
+["مشایخی","جمشید ...؛ بازیگر نقش رضا خوشنویس"],
+["کشاورز","محمدعلی ...؛ بازیگر «پدرسالار»"],
+["فنی زاده","پرویز ...؛ بازیگر نقش مش‌قاسم"],
+["رشیدی","داوود ...؛ بازیگر پیشکسوت سریال «هزاردستان»"],
+["تسلیمی","سوسن ...؛ بازیگر «باشو غریبهٔ کوچک»"],
+["کیانیان","رضا ...؛ بازیگر «خانه‌ای روی آب»"],
+["محمدزاده","نوید ...؛ بازیگر «ابد و یک روز»"],
+["مریل استریپ","بازیگر «بانوی آهنین»"],
+["آنتونی هاپکینز","بازیگر نقش هانیبال لکتر"],
+["کیتون","باستر ...؛ کمدین صامت با چهرهٔ بی‌لبخند"]],
+footballer:[
+["روشن","حسن ...؛ گلزن ایران در جام جهانی ۱۹۷۸"],
+["دانایی فرد","ایرج ...؛ زنندهٔ گل ایران به اسکاتلند"],
+["قلیچ خانی","پرویز ...؛ کاپیتان ایران در دههٔ پنجاه"],
+["استیلی","حمید ...؛ زنندهٔ گل نخست به آمریکا در ۱۹۹۸"],
+["کرایف","اسطورهٔ هلندی با شمارهٔ ۱۴"],
+["بکن باوئر","قیصر فوتبال آلمان"],
+["یاشین","تنها دروازه‌بان برندهٔ توپ طلا"],
+["پوشکاش","ستارهٔ مجارستان که جایزهٔ زیباترین گل به نام اوست"],
+["مودریچ","هافبک کروات برندهٔ توپ طلای ۲۰۱۸"],
+["اوزه بیو","پلنگ سیاه پرتغال"]],
+history:[
+["سورنا","سردار اشکانی که کراسوس را در حران شکست داد"],
+["اردشیر بابکان","بنیان‌گذار ساسانیان"],
+["کمبوجیه","شاه هخامنشی که مصر را گشود"],
+["ابومسلم","سردار خراسانی که امویان را برانداخت"],
+["مرداویج","بنیان‌گذار سلسلهٔ زیاریان"],
+["خواجه نظام الملک","وزیر سلجوقی و نویسندهٔ «سیاست‌نامه»"],
+["آل بویه","خاندان دیلمی که بغداد را گرفت"],
+["چالدران","نبرد شاه اسماعیل با سلطان سلیم عثمانی"],
+["ترکمانچای","عهدنامهٔ ۱۲۰۶ خورشیدی با روسیه"],
+["گلستان","نخستین عهدنامهٔ جدایی قفقاز از ایران"],
+["قائم مقام","صدراعظم ادیب محمدشاه و نویسندهٔ «منشآت»"],
+["رئیسعلی دلواری","رهبر مبارزهٔ تنگستان با انگلیسی‌ها"],
+["ایلخانان","سلسلهٔ مغولی که هولاکو بنیان گذاشت"]],
+politics:[
+["سکولاریسم","اندیشهٔ جدایی نهاد دین از حکومت"],
+["فدرالیسم","نظامی با تقسیم قدرت میان دولت مرکزی و ایالت‌ها"],
+["استیضاح","بازخواست رسمی وزیر در مجلس که به رأی اعتماد می‌انجامد"],
+["ائتلاف","هم‌پیمانی چند حزب برای تشکیل دولت"],
+["الیگارشی","حکومت گروهی اندک و بانفوذ"],
+["آنارشیسم","اندیشهٔ نفی هرگونه دولت"],
+["استوارنامه","سندی که سفیر تازه به رئیس کشور میزبان می‌دهد"],
+["آتش بس","توقف موقت یا دائم درگیری نظامی"],
+["پروتکل","سند الحاقی به یک معاهده یا آداب رسمی دیدارها"],
+["لاهه","شهر محل دیوان بین‌المللی دادگستری"],
+["پوپولیسم","سیاست عوام‌گرایانه با دوگانهٔ مردم و نخبگان"]],
+fruit:[
+["ازگیل ژاپنی","میوهٔ زرد بهاری با هسته‌های درشت براق"],
+["زالزالک","میوهٔ کوچک زرد یا سرخ کوهی پاییز"],
+["عناب","میوهٔ سرخ‌قهوه‌ای معروف بیرجند"],
+["سنجد","میوهٔ آردی سفرهٔ هفت‌سین"],
+["زغال اخته","میوهٔ ترش سرخ و کشیدهٔ ارسباران و قزوین"],
+["خرمالو","میوهٔ نارنجی پاییزی که نارسش دهان را جمع می‌کند"],
+["تمشک","میوهٔ خاردار بوته‌ای حاشیهٔ جنگل‌های شمال"],
+["پاپایا","میوهٔ استوایی با دانه‌های سیاه و آنزیم پاپائین"],
+["دوریان","میوهٔ خاردار آسیایی با بوی بسیار تند"],
+["بالنگ","مرکبات درشتی که از پوستش مربا می‌پزند"]],
+food:[
+["بزقرمه","غذای کرمانی با گوشت، نخود و کشک"],
+["خورش خلال","خورش مجلسی کرمانشاه با خلال بادام"],
+["اناربیج","خورش گیلانی با کوفته‌ریزه و رب انار"],
+["قلیه ماهی","خورش جنوبی با ماهی، تمر و سبزی"],
+["دوپیازه","غذای ساده با سیب‌زمینی و پیاز فراوان"],
+["اشکنه","غذای آبکی کهن با پیاز، شنبلیله و تخم‌مرغ"],
+["کله جوش","غذای گرم با کشک، گردو و نعناع"],
+["ترش تره","خورش سبز و ترش گیلانی با تخم‌مرغ"],
+["سمنو","خوراک شیرین جوانهٔ گندم"],
+["رنگینک","دسر جنوبی با خرما، گردو و آرد"],
+["پائلا","غذای برنجی والنسیا"]],
+cartoon:[
+["پسر شجاع","کارتون قدیمی با شخصیت‌هایی مثل خرس مهربان و شیپورچی"],
+["بامزی","خرس قوی کارتون سوئدی که عسل مخصوص می‌خورد"],
+["پرین","دختر کارتون «باخانمان»"],
+["ممول","دختر ریزنقش کارتون دههٔ شصت"],
+["چوبین","موجود کوچک کارتونی که دنبال مادرش بود"],
+["رامکال","راکون بازیگوش دوست استرلینگ"],
+["گالیور","مسافری که به سرزمین آدم‌کوچولوها رسید"],
+["تن تن","خبرنگار جوان آفریدهٔ هرژه"],
+["آستریکس","جنگجوی کوچک گل که معجون نیرو می‌نوشد"],
+["توتورو","روح پشمالوی جنگل در انیمهٔ میازاکی"],
+["راتاتویی","انیمیشن موشی که سرآشپز پاریس می‌شود"]],
+english:[
+["کتابخانه","ترجمهٔ فارسی کلمهٔ «Library»"],
+["آزادی","ترجمهٔ فارسی کلمهٔ «Freedom»"],
+["دانش","ترجمهٔ فارسی کلمهٔ «Knowledge»"],
+["همسایه","ترجمهٔ فارسی کلمهٔ «Neighbor»"],
+["زلزله","ترجمهٔ فارسی کلمهٔ «Earthquake»"],
+["محیط زیست","ترجمهٔ فارسی کلمهٔ «Environment»"],
+["دستاورد","ترجمهٔ فارسی کلمهٔ «Achievement»"],
+["رنگین کمان","ترجمهٔ فارسی کلمهٔ «Rainbow»"],
+["سنجاب","ترجمهٔ فارسی کلمهٔ «Squirrel»"],
+["فرودگاه","ترجمهٔ فارسی کلمهٔ «Airport»"],
+["وجدان","ترجمهٔ فارسی کلمهٔ «Conscience»"],
+["میراث","ترجمهٔ فارسی کلمهٔ «Heritage»"],
+["پروانه","ترجمهٔ فارسی کلمهٔ «Butterfly»"],
+["سخاوت","ترجمهٔ فارسی کلمهٔ «Generosity»"]],
+proverb:[
+["گلیم","ضرب‌المثل: «پایت را به اندازهٔ … دراز کن»"],
+["آسیاب","ضرب‌المثل: «… به نوبت»"],
+["نمکدان","ضرب‌المثل: «نمک خورد و … شکست»"],
+["سرکه","ضرب‌المثل: «… نقد به از حلوای نسیه»"],
+["غربال","ضرب‌المثل: «آفتاب را با … نمی‌توان پنهان کرد»"],
+["زنگوله","ضرب‌المثل: «چه کسی … را به گردن گربه می‌بندد؟»"],
+["جوالدوز","ضرب‌المثل: «یک سوزن به خودت بزن، یک … به دیگران»"],
+["کرباس","ضرب‌المثل: «سر و ته یک …»"],
+["تغار","ضرب‌المثل: «… بشکند، ماست بریزد»"],
+["آسمان","ضرب‌المثل: «هر کجا روی، … همین رنگ است»"],
+["لقمان","حکایت: «… را گفتند ادب از که آموختی؟ گفت از بی‌ادبان»"]],
+traffic:[
+["شانه خاکی","حاشیهٔ آسفالت‌نشدهٔ کنار جاده"],
+["گاردریل","حفاظ فلزی کنار یا میان جاده"],
+["حق تقدم","اولویت عبور در تقاطع"],
+["نمره منفی","امتیازی که تخلف روی گواهینامه ثبت می‌کند"],
+["لغزنده","هشدار تابلو دربارهٔ جاده در باران و یخبندان"],
+["زنجیر چرخ","وسیلهٔ الزامی در گردنه‌های برفی"],
+["نقطه کور","محدوده‌ای که در آینه‌های خودرو دیده نمی‌شود"],
+["خط ممتد","خط‌کشی‌ای که عبور از آن ممنوع است"],
+["تقاطع غیرهمسطح","گذر دو راه از بالا و پایین یکدیگر"]],
+disease:[
+["نقرس","درد مفصل شست پا بر اثر اسید اوریک"],
+["اسکوروی","بیماری کمبود ویتامین ث میان دریانوردان قدیم"],
+["راشیتیسم","نرمی استخوان کودکان از کمبود ویتامین دی"],
+["گواتر","بزرگ‌شدن غدهٔ تیروئید"],
+["یرقان","زردی پوست و سفیدی چشم"],
+["وبا","بیماری اسهالی شدید که از آب آلوده می‌آید"],
+["طاعون","مرگ سیاه سدهٔ چهاردهم میلادی"],
+["هاری","بیماری ویروسی منتقل‌شده با گازگرفتگی که پاستور واکسنش را ساخت"],
+["سالک","زخم پوستی که پشه‌خاکی منتقل می‌کند"],
+["تالاسمی","کم‌خونی ارثی که با آزمایش پیش از ازدواج غربال می‌شود"],
+["آرتروز","ساییدگی غضروف مفصل"],
+["صرع","اختلالی عصبی با تشنج‌های تکرارشونده"]],
+instrument:[
+["ابوا","ساز بادی چوبی با قمیش دوتایی که ارکستر با آن کوک می‌شود"],
+["فاگوت","بم‌ترین ساز اصلی خانوادهٔ بادی چوبی ارکستر"],
+["توبا","بزرگ‌ترین و بم‌ترین ساز بادی برنجی"],
+["تیمپانی","طبل‌های دیگی‌شکل کوک‌پذیر ارکستر"],
+["ماندولین","ساز زهی کوچک ایتالیایی با سیم‌های جفت"],
+["بانجو","ساز زهی آمریکایی با کاسهٔ گرد پوستی"],
+["سیتار","ساز زهی بلند هندی که راوی شانکار نواخت"],
+["بالالایکا","ساز زهی روسی با کاسهٔ مثلثی"],
+["دوزله","ساز بادی دو نی‌ای کردی"],
+["دمام","طبل آیینی بوشهر"],
+["هارپسیکورد","ساز کلاویه‌دار پیش از پیانو که سیم‌ها را زخمه می‌زند"]],
+job:[
+["صحاف","کتاب‌ها را شیرازه می‌بندد و جلد می‌کند"],
+["مسگر","ظرف‌های سرخ‌فام را با چکش می‌سازد"],
+["سراج","زین و یراق چرمی می‌سازد"],
+["حلاج","پنبه را با کمان می‌زند"],
+["مقنی","چاه و قنات می‌کَند"],
+["قلمزن","با چکش و قلم روی فلز نقش می‌اندازد"],
+["نعلبند","به پای اسب نعل می‌کوبد"],
+["نقشه بردار","با دوربین تئودولیت زمین را اندازه می‌گیرد"],
+["حسابرس","درستی دفترهای مالی را رسیدگی می‌کند"],
+["باستان شناس","با کاوش لایه‌های خاک گذشته را می‌خواند"],
+["گوهرشناس","اصالت و ارزش سنگ‌های قیمتی را تشخیص می‌دهد"]],
+famous:[
+["گالیله","دانشمندی که قمرهای مشتری را دید","🔭🪐⚖️"],
+["داروین","نظریه‌پرداز انتخاب طبیعی","🐢🚢🧬"],
+["ماری کوری","برندهٔ نوبل در دو رشتهٔ علمی","☢️🧪🏅"],
+["ون گوگ","نقاش «شب پرستاره»","🌌🌻👂"],
+["ناپلئون","امپراتوری که در واترلو شکست خورد","👑⚔️🏝️"],
+["گاندی","رهبر مبارزهٔ بدون خشونت","🧂🚶🕊️"],
+["رازی","پزشک ایرانی کاشف الکل","⚗️🩺📘"],
+["بیرونی","دانشمندی که شعاع زمین را اندازه گرفت","🌍📐⛰️"],
+["خوارزمی","پدر جبر","➗📜🧮"],
+["کمال الملک","نقاش «تالار آینه»","🖌️🪞🏛️"],
+["نلسون ماندلا","رئیس‌جمهوری که ۲۷ سال زندانی بود","⛓️✊🇿🇦"],
+["ماژلان","آغازگر نخستین سفر دور زمین","⛵🌍🧭"]]
+};
+
+Object.keys(BANK).forEach(k => {
+  BANK[k].items = BANK[k].items.map(it => ({it, hard:false})).concat((HARD[k]||[]).map(it => ({it, hard:true})));
+});
+const TOTAL = Object.values(BANK).reduce((n,c) => n + c.items.length, 0);
+const LENGTHS = [10, 15, 20];
+const DIFF = {
+  easy:  {label:"آسان",  color:"#4fd3cd", lives:5, hints:3, mult:1,   share:.5, note:"۵ فرصت · ۳ راهنما · نیمی سؤال سخت"},
+  medium:{label:"متوسط", color:"#e9b443", lives:3, hints:2, mult:1.5, share:.8, note:"۳ فرصت · ۲ راهنما · بیشتر سؤال سخت · امتیاز ×۱٫۵"},
+  hard:  {label:"سخت",   color:"#e2665c", lives:2, hints:0, mult:2,   share:1, note:"۲ فرصت · بدون راهنما · فقط سؤال سخت · امتیاز ×۲"}
+};
+const D = () => DIFF[S.diff];
+const pts = n => Math.round(n * D().mult);
+const KEYS = "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی".split("");
+const NORM = {"ي":"ی","ى":"ی","ئ":"ی","ك":"ک","أ":"ا","إ":"ا","آ":"ا","ة":"ه","ۀ":"ه"};
+const norm = c => NORM[c] || c;
+const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+
+/* ---------- audio ---------- */
+let actx = null, master = null, muted = false;
+function ac(){
+  if(!actx){
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    actx = new C(); master = actx.createGain(); master.gain.value = 1; master.connect(actx.destination);
+  }
+  if(actx.state === "suspended") actx.resume();
+  return actx;
+}
+let noiseBuf = null;
+function getNoise(a){
+  if(noiseBuf) return noiseBuf;
+  noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+  return noiseBuf;
+}
+function env(g, t0, dur, peak){
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(peak, t0+.015);
+  g.gain.setValueAtTime(peak, Math.max(t0+.02, t0+dur-.035));
+  g.gain.linearRampToValueAtTime(0, t0+dur);
+}
+// one hand clap: a short burst of filtered noise with a fast decay
+function clapAt(t0, vol){
+  const a = actx;
+  const n = a.createBufferSource(); n.buffer = getNoise(a);
+  n.playbackRate.value = .8 + Math.random()*.5;
+  const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1100 + Math.random()*900; bp.Q.value = .9;
+  const hp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 500;
+  const g = a.createGain();
+  // a clap is 2-3 tiny reflections close together, then a quick tail
+  g.gain.setValueAtTime(0, t0);
+  [0,.008,.017].forEach((d,i)=>{ g.gain.linearRampToValueAtTime(vol*(1-i*.2), t0+d+.001); g.gain.linearRampToValueAtTime(vol*.25, t0+d+.006); });
+  g.gain.exponentialRampToValueAtTime(.0005, t0+.13);
+  n.connect(hp).connect(bp).connect(g).connect(master);
+  const off = Math.random()*.5;
+  n.start(t0, off); n.stop(t0+.15);
+}
+// short: one person clapping a few times; long: a crowd applauding
+function clap(long){
+  if(muted || !ac()) return;
+  const t = actx.currentTime + .03;
+  if(!long){
+    for(let i=0;i<6;i++) clapAt(t + i*.13 + Math.random()*.012, .55);
+  } else {
+    const dur = 2.2, people = 9;
+    for(let p=0;p<people;p++){
+      const rate = .1 + Math.random()*.06; let x = t + Math.random()*.15;
+      while(x < t + dur){
+        const fade = 1 - Math.max(0, (x - t - dur*.55) / (dur*.45));
+        clapAt(x, (.18 + Math.random()*.12) * fade);
+        x += rate * (.85 + Math.random()*.3);
+      }
+    }
+  }
+}
+function tone(freq, dur, type, vol, slide){
+  if(muted || !ac()) return;
+  const t = actx.currentTime;
+  const o = actx.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(slide, t+dur);
+  const g = actx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  const lp = actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value = 2400;
+  o.connect(lp).connect(g).connect(master); o.start(t); o.stop(t+dur+.02);
+}
+const sndLetter = () => tone(880, .12, "triangle", .12, 1320);
+const sndWrong  = () => tone(180, .25, "sawtooth", .09, 90);
+const sndCoin   = () => { tone(1568, .12, "triangle", .1); setTimeout(()=>tone(2093,.22,"triangle",.1), 90); };
+const sndFail   = () => { tone(330, .3, "triangle", .12, 220); setTimeout(()=>tone(220,.45,"triangle",.12,140), 220); };
+
+/* ---------- confetti (DPR-aware canvas, crisp at 4K) ---------- */
+const cv = $("fx"), cx = cv.getContext("2d");
+let parts = [], raf = 0;
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sizeCanvas(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cv.width = Math.round(innerWidth*dpr); cv.height = Math.round(innerHeight*dpr);
+  cx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener("resize", sizeCanvas); sizeCanvas();
+function burst(x, y, n){
+  if(reduce) return;
+  const cols = ["#2fb8b3","#e9b443","#f4ede0","#6fa8ff","#4fd3cd"];
+  const s = Math.max(6, innerWidth/260);
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, v = (Math.random()*7+4)*(s/7);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*(s/7),r:Math.random()*6.3,vr:(Math.random()-.5)*.3,
+      s:s*(.6+Math.random()*.8),c:cols[i%cols.length],life:1});
+  }
+  if(!raf) raf = requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts = parts.filter(p=>p.life>0 && p.y < innerHeight+40);
+  for(const p of parts){
+    p.vy += .22*(p.s/9); p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .008;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha = Math.max(0,p.life);
+    cx.fillStyle = p.c; cx.beginPath();
+    cx.moveTo(0,-p.s); cx.lineTo(p.s*.55,0); cx.lineTo(0,p.s); cx.lineTo(-p.s*.55,0); cx.closePath(); cx.fill();
+    cx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+}
+
+/* ---------- state ---------- */
+const S = { name:"", cats:new Set(Object.keys(BANK)), queue:[], qi:0, score:0, streak:0, bestStreak:0,
+  correct:0, cells:[], mistakes:0, done:false, used:new Set(), hints:0, history:[], diff:"medium", mode:"all", coins:0, wallet:+store.get("ipz_coins")||0, rounds:15 };
+{ const r = +store.get("ipz_rounds"); if(LENGTHS.includes(r)) S.rounds = r; }
+let seen = new Set();
+try{ seen = new Set(JSON.parse(store.get("ipz_seen")) || []); }catch(e){}
+{ const m = store.get("ipz_mode"); if(m==="all"||m==="two") S.mode = m; }
+const MODES = {all:{label:"همهٔ حروف", color:"#4fd3cd", note:"همهٔ حرف‌ها خالی‌اند؛ حرف‌ها را حدس بزن"}, two:{label:"چهار جای خالی", color:"#ffd54a", note:"فقط چهار حرف خالی است؛ حرف‌ها را حدس بزن"}};
+function drawWallet(){ $("wallet").textContent = fa(S.wallet); }
+drawWallet();
+{ const d = store.get("ipz_diff"); if(d && DIFF[d]) S.diff = d; }
+
+/* ---------- start screen ---------- */
+const chips = $("chips");
+const ALL = Object.keys(BANK);
+let allMode = true;
+const allChip = document.createElement("button");
+allChip.type = "button"; allChip.className = "chip"; allChip.style.setProperty("--c", "#f4ede0");
+allChip.innerHTML = "<i></i>همه";
+allChip.onclick = ()=>{ allMode = true; S.cats = new Set(ALL); syncChips(); };
+chips.appendChild(allChip);
+const catChips = {};
+Object.entries(BANK).forEach(([k,c])=>{
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.style.setProperty("--c", c.color);
+  b.innerHTML = "<i></i>"+c.label;
+  b.onclick = ()=>{
+    if(allMode){ allMode = false; S.cats = new Set([k]); }
+    else if(S.cats.has(k)){ if(S.cats.size > 1) S.cats.delete(k); }
+    else S.cats.add(k);
+    if(S.cats.size === ALL.length) allMode = true;
+    syncChips();
+  };
+  catChips[k] = b;
+  chips.appendChild(b);
+});
+function syncChips(){
+  allChip.setAttribute("aria-pressed", allMode ? "true" : "false");
+  ALL.forEach(k => catChips[k].setAttribute("aria-pressed", (!allMode && S.cats.has(k)) ? "true" : "false"));
+  $("catNote").textContent = allMode ? "سؤال‌ها از همهٔ دسته‌ها می‌آیند." :
+    "فقط از این دسته‌ها: " + ALL.filter(k=>S.cats.has(k)).map(k=>BANK[k].label).join("، ");
+}
+syncChips();
+const levels = $("levels"), lvlBtns = {};
+Object.entries(DIFF).forEach(([k,d])=>{
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "level"; b.style.setProperty("--c", d.color);
+  b.innerHTML = "<b>"+d.label+"</b><small>"+d.note+"</small>";
+  b.onclick = ()=>{ S.diff = k; store.set("ipz_diff", k); syncLevels(); showBest(); };
+  lvlBtns[k] = b; levels.appendChild(b);
+});
+function syncLevels(){ Object.keys(DIFF).forEach(k => lvlBtns[k].setAttribute("aria-pressed", k===S.diff ? "true" : "false")); }
+syncLevels();
+const modesEl = $("modes"), modeBtns = {};
+Object.entries(MODES).forEach(([k,d])=>{
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "level"; b.style.setProperty("--c", d.color);
+  b.innerHTML = "<b>"+d.label+"</b><small>"+d.note+"</small>";
+  b.onclick = ()=>{ S.mode = k; store.set("ipz_mode", k); syncModes(); };
+  modeBtns[k] = b; modesEl.appendChild(b);
+});
+function syncModes(){ Object.keys(MODES).forEach(k => modeBtns[k].setAttribute("aria-pressed", k===S.mode ? "true" : "false")); }
+syncModes();
+const lensEl = $("lens"), lenBtns = {};
+LENGTHS.forEach(n=>{
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "level"; b.style.setProperty("--c", "#6fa8ff");
+  b.innerHTML = "<b>"+fa(n)+" سؤال</b>";
+  b.onclick = ()=>{ S.rounds = n; store.set("ipz_rounds", n); syncLens(); showBest(); };
+  lenBtns[n] = b; lensEl.appendChild(b);
+});
+function syncLens(){ LENGTHS.forEach(n => lenBtns[n].setAttribute("aria-pressed", n===S.rounds ? "true" : "false")); }
+syncLens();
+$("total").textContent = fa(TOTAL);
+// new rules, so new record keys
+const bestKey = () => "ipz_best2_" + S.diff + "_" + S.rounds;
+$("playerName").value = store.get("ipz_name") || "";
+function showBest(){
+  const b = +store.get(bestKey()) || 0;
+  $("bestLine").textContent = b ? "بهترین امتیاز در سطح " + D().label + ": " + fa(b) : "";
+}
+showBest();
+
+$("startForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const n = $("playerName").value.trim();
+  if(!n){ $("nameErr").textContent = "اول نامت را بنویس تا بازی شروع شود."; $("playerName").focus(); return; }
+  $("nameErr").textContent = "";
+  S.name = n; store.set("ipz_name", n);
+  ac();
+  newGame();
+});
+
+function show(id){
+  ["startScreen","gameScreen","endScreen"].forEach(s => $(s).hidden = (s !== id));
+  $("confirm").hidden = true;
+  try{
+    if(id === "startScreen"){ if(history.state && history.state.ipz) history.back(); }
+    else if(!(history.state && history.state.ipz)) history.pushState({ipz:1}, "");
+  }catch(e){}
+  scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+}
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+// Draws one question: unseen ones first; once a pool is used up, it starts over.
+function draw(cat, wantHard, taken){
+  const free = BANK[cat].items.filter(x => !taken.has(x.it[0]));
+  if(!free.length) return null;
+  let pool = free.filter(x => x.hard === wantHard);
+  if(!pool.length) pool = free;
+  const key = x => cat + "|" + x.it[0] + "|" + x.it[1];
+  let fresh = pool.filter(x => !seen.has(key(x)));
+  if(!fresh.length){ pool.forEach(x => seen.delete(key(x))); fresh = pool; }
+  const x = fresh[Math.floor(Math.random()*fresh.length)];
+  seen.add(key(x)); taken.add(x.it[0]);
+  return {cat, answer:x.it[0], clue:x.it[1], pic:x.it[2]||""};
+}
+function newGame(){
+  const cats = shuffle([...S.cats]);
+  const taken = new Set(), q = [];
+  const nHard = Math.round(S.rounds * D().share);
+  const plan = shuffle(Array.from({length:S.rounds}, (_,i) => i < nHard));
+  for(let i=0; q.length<S.rounds && i<600; i++){
+    const it = draw(cats[i % cats.length], plan[q.length], taken);
+    if(it) q.push(it);
+  }
+  store.set("ipz_seen", JSON.stringify([...seen]));
+  Object.assign(S, {queue:shuffle(q), qi:0, score:0, streak:0, bestStreak:0, correct:0, history:[], coins:0});
+  $("pName").textContent = S.name;
+  $("avatar").textContent = S.name.charAt(0);
+  $("lvl").textContent = D().label; $("lvl").style.color = D().color;
+  show("gameScreen");
+  loadQuestion();
+}
+
+/* ---------- keyboard ---------- */
+const kbd = $("kbd");
+KEYS.forEach(ch=>{
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "key"; b.textContent = ch; b.dataset.k = ch;
+  b.setAttribute("aria-label","حرف "+ch);
+  b.onclick = ()=> press(ch);
+  kbd.appendChild(b);
+});
+
+/* ---------- question ---------- */
+function loadQuestion(){
+  const q = S.queue[S.qi], cat = BANK[q.cat];
+  S.mistakes = 0; S.done = false; S.used = new Set(); S.hints = 0;
+  const letters = q.answer.replace(/‌/g,"").split("");
+  const idx = letters.map((c,i)=>c===" "?-1:i).filter(i=>i>=0);
+  // "all": every letter starts blank; "two" (now four): only four random letters are blank
+  const hidden = new Set(S.mode==="two" && idx.length>4 ? shuffle(idx.slice()).slice(0,4) : idx);
+  S.cells = letters.map((c,i)=>({ch:c, space:c===" ", open:!hidden.has(i) && c!==" ", state: hidden.has(i) ? "blank" : "shown"}));
+  $("qNum").textContent = fa(S.qi+1) + "/" + fa(S.queue.length);
+  $("bar").style.width = (S.qi/S.queue.length*100) + "%";
+  const badge = $("badge"); badge.style.setProperty("--c", cat.color); badge.lastElementChild.textContent = cat.label;
+  $("clue").textContent = q.clue;
+  $("pic").hidden = !q.pic; $("pic").textContent = q.pic;
+  const words = q.answer.split(" ").length;
+  $("count").textContent = (hidden.size < idx.length ? fa(hidden.size) + " حرف جاافتاده از " : "") + fa(idx.length) + " حرف" + (words>1 ? " در " + fa(words) + " کلمه" : "");
+  $("result").hidden = true;
+  kbd.querySelectorAll(".key").forEach(k=>k.classList.remove("bad","good"));
+  $("skipBtn").disabled = false; syncHint();
+  drawLives(); drawBoard(); drawHud();
+}
+const blanks = () => S.cells.map((c,i)=>c.state==="blank" ? i : -1).filter(i=>i>=0);
+const keysFor = ch => [...kbd.children].filter(b=>norm(b.dataset.k)===ch);
+function drawLives(){
+  const l = $("lives"); l.querySelectorAll(".life").forEach(e=>e.remove());
+  const L = D().lives;
+  for(let i=0;i<L;i++){ const d=document.createElement("span"); d.className="life"+(i<L-S.mistakes?"":" off"); l.appendChild(d); }
+}
+function drawBoard(changed){
+  const board = $("board"); board.innerHTML = "";
+  let word = document.createElement("div"); word.className = "word"; board.appendChild(word);
+  S.cells.forEach((c,i)=>{
+    if(c.space){ word = document.createElement("div"); word.className="word"; board.appendChild(word); return; }
+    const t = document.createElement("div");
+    t.className = "tile " + c.state;
+    if(c.state==="blank") t.setAttribute("aria-label","خانهٔ خالی "+fa(i+1));
+    else {
+      t.textContent = c.ch;
+      if(c.state!=="missed" && !(changed && changed.includes(i))) t.style.animation = "none";
+    }
+    t.dataset.i = i;
+    word.appendChild(t);
+  });
+}
+function syncHint(){
+  const left = D().hints - S.hints;
+  $("hintBtn").innerHTML = "راهنما <small>(" + (left>0 ? fa(left) + " باقی" : (D().hints ? "تمام شد" : "ندارد") ) + ")</small>";
+  $("hintBtn").disabled = S.done || left <= 0;
+}
+function drawHud(){
+  $("score").textContent = fa(S.score);
+  $("streak").textContent = fa(S.streak);
+  $("coins").textContent = fa(S.coins);
+}
+const COIN_BASE = {easy:5, medium:8, hard:12};
+function coinFly(n){
+  const from = $("board").getBoundingClientRect(), to = $("coinStat").getBoundingClientRect();
+  const k = Math.min(n, 8);
+  for(let i=0;i<k;i++){
+    const c = document.createElement("span"); c.className = "coin coinfly";
+    const x = from.left + from.width/2 + (Math.random()-.5)*from.width*.5, y = from.top + from.height/2;
+    c.style.left = x+"px"; c.style.top = y+"px";
+    c.style.setProperty("--dx", (to.left + to.width/2 - x)+"px"); c.style.setProperty("--dy", (to.top + to.height/2 - y)+"px");
+    c.style.animationDelay = (i*.07)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 1200 + i*70);
+  }
+  setTimeout(()=>{ sndCoin(); const s2=$("coinStat"); s2.classList.remove("bump"); void s2.offsetWidth; s2.classList.add("bump"); drawHud(); drawWallet(); }, reduce ? 0 : 750);
+}
+// a guessed letter opens every box that holds it; the player never has to pick a position
+function press(raw){
+  if(S.done) return;
+  const ch = norm(raw);
+  if(S.used.has(ch)) return;
+  S.used.add(ch);
+  const found = blanks().filter(i => norm(S.cells[i].ch) === ch);
+  if(found.length){
+    found.forEach(i => S.cells[i].state = "got");
+    S.score += pts(5) * found.length; sndLetter();
+    keysFor(ch).forEach(k=>k.classList.add("good"));
+    drawBoard(found); drawHud();
+    if(!blanks().length) solved();
+  } else if(S.cells.some(c => !c.space && norm(c.ch) === ch)){
+    // in the answer but already visible: no penalty
+    keysFor(ch).forEach(k=>k.classList.add("good"));
+  } else {
+    S.mistakes++; sndWrong();
+    keysFor(ch).forEach(k=>k.classList.add("bad"));
+    const b = $("board"); b.animate && !reduce && b.animate([{transform:"translateX(0)"},{transform:"translateX(-.35rem)"},{transform:"translateX(.35rem)"},{transform:"translateX(0)"}], {duration:300});
+    if(navigator.vibrate) try{ navigator.vibrate(60); }catch(e){}
+    drawLives();
+    if(S.mistakes >= D().lives) failed(false);
+  }
+}
+
+function solved(){
+  S.done = true;
+  const perfect = S.mistakes===0 && S.hints===0;
+  S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); S.correct++;
+  const bonus = pts(10 + (perfect ? 5 : 0) + Math.min(S.streak-1, 5)*2);
+  S.score += bonus;
+  const coins = COIN_BASE[S.diff] + (perfect ? 3 : 0) + Math.min(S.streak-1, 5);
+  S.coins += coins; S.wallet += coins; store.set("ipz_coins", S.wallet);
+  $("score").textContent = fa(S.score);
+  coinFly(coins);
+  clap(false);
+  const r = $("board").getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2, 90);
+  const q = S.queue[S.qi];
+  S.history.push({w:q.answer, ok:true});
+  const praise = ["آفرین","عالی بود","دست‌مریزاد","ایول","هوشمندانه بود","فوق‌العاده"];
+  showResult(BANK[q.cat].color, praise[Math.floor(Math.random()*praise.length)] + " " + S.name + "!", q.answer,
+    "+" + fa(bonus) + " امتیاز پاداش" + (perfect ? " (بدون اشتباه)" : "") + (S.streak>1 ? " · زنجیرهٔ " + fa(S.streak) : ""), coins);
+}
+function failed(skipped){
+  S.done = true; S.streak = 0; drawHud();
+  S.cells.forEach(c=>{ if(c.state==="blank") c.state = "missed"; });
+  drawBoard();
+  if(!skipped) sndFail();
+  const q = S.queue[S.qi];
+  S.history.push({w:q.answer, ok:false});
+  showResult("#e2665c", skipped ? "رد شد" : "این بار نشد!", q.answer, "پاسخ درست این بود. سؤال بعدی را از دست نده!");
+}
+function showResult(color, title, ans, msg, coins){
+  const r = $("result"); r.style.setProperty("--c", color);
+  $("rGain").hidden = !coins; if(coins) $("rGain").lastElementChild.textContent = "+" + fa(coins) + " سکه جایزه";
+  $("rTitle").textContent = title; $("rAns").textContent = ans; $("rMsg").textContent = msg;
+  $("nextBtn").textContent = S.qi+1 >= S.queue.length ? "دیدن نتیجه" : "سؤال بعد";
+  $("hintBtn").disabled = true; $("skipBtn").disabled = true;
+  r.hidden = false;
+  setTimeout(()=>{ try{ $("nextBtn").focus({preventScroll:true}); }catch(e){} }, 50);
+}
+function next(){
+  if(!S.done) return;
+  S.qi++;
+  if(S.qi >= S.queue.length) return finish();
+  loadQuestion();
+}
+$("nextBtn").onclick = next;
+$("hintBtn").onclick = ()=>{
+  const free = blanks();
+  if(S.done || !free.length || S.hints >= D().hints) return;
+  const i = free[Math.floor(Math.random()*free.length)];
+  S.cells[i].state = "hinted"; S.hints++; syncHint();
+  drawBoard([i]); sndLetter();
+  if(!blanks().length) solved();
+};
+$("skipBtn").onclick = ()=>{ if(!S.done) failed(true); };
+
+function finish(){
+  $("bar").style.width = "100%";
+  const best = Math.max(+store.get(bestKey()) || 0, S.score);
+  store.set(bestKey(), best);
+  const ratio = S.correct/S.queue.length;
+  $("endTitle").textContent =
+    ratio===1 ? "بی‌نقص بود، " + S.name + "! قهرمان ایران‌زمین" :
+    ratio>=.7 ? "خیلی خوب بود، " + S.name + "!" :
+    ratio>=.4 ? "نه بد، " + S.name + "! یک دور دیگر؟" :
+                "شروع خوبی بود، " + S.name + ". دوباره امتحان کن!";
+  $("endScore").textContent = fa(S.score);
+  $("endCorrect").textContent = fa(S.correct) + " از " + fa(S.queue.length);
+  $("endBest").textContent = fa(best) + " (" + D().label + ")";
+  $("endStreak").textContent = fa(S.bestStreak);
+  $("endCoins").textContent = fa(S.coins);
+  $("recap").innerHTML = "";
+  S.history.forEach(h=>{ const s=document.createElement("span"); s.className = h.ok?"ok":"no"; s.textContent = h.w; $("recap").appendChild(s); });
+  show("endScreen");
+  if(ratio >= .5){ clap(true); setTimeout(()=>burst(innerWidth/2, innerHeight*.35, 160), 200); }
+  showBest();
+}
+$("againBtn").onclick = ()=>{ ac(); newGame(); };
+$("homeBtn").onclick = ()=>{ goHome(); };
+
+/* back */
+function askBack(){
+  if($("gameScreen").hidden) return;
+  $("confirm").hidden = false;
+  setTimeout(()=>{ try{ $("cNo").focus({preventScroll:true}); }catch(e){} }, 30);
+}
+function goHome(){ showBest(); show("startScreen"); }
+$("backBtn").onclick = askBack;
+$("cYes").onclick = goHome;
+$("cNo").onclick = ()=>{ $("confirm").hidden = true; };
+addEventListener("popstate", ()=>{
+  if(!$("gameScreen").hidden){
+    try{ history.pushState({ipz:1}, ""); }catch(e){}
+    askBack();
+  } else if(!$("endScreen").hidden){
+    ["startScreen","gameScreen","endScreen"].forEach(s => $(s).hidden = (s !== "startScreen")); showBest();
+  }
+});
+
+/* physical keyboard */
+document.addEventListener("keydown", e=>{
+  if($("gameScreen").hidden) return;
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key === "Escape"){ e.preventDefault(); if($("confirm").hidden) askBack(); else $("confirm").hidden = true; return; }
+  if(!$("confirm").hidden) return;
+  if(e.key === "Enter"){ if(S.done){ e.preventDefault(); next(); } return; }
+  const k = e.key;
+  if(k && k.length===1 && /[؀-ۿ]/.test(k)){
+    const n = norm(k);
+    if(KEYS.some(x=>norm(x)===n)){ e.preventDefault(); press(KEYS.find(x=>x===k) ? k : n); }
+  }
+});
+
+/* tools */
+$("muteBtn").onclick = ()=>{
+  muted = !muted; $("muteBtn").textContent = muted ? "صدا: خاموش" : "صدا: روشن";
+  if(master) master.gain.value = muted ? 0 : 1;
+  if(!muted) clap(false);
+};
+$("fsBtn").onclick = ()=>{
+  const d = document, el = d.documentElement;
+  try{
+    if(d.fullscreenElement) d.exitFullscreen().catch(()=>{});
+    else if(el.requestFullscreen) el.requestFullscreen().catch(()=>{ $("fsBtn").textContent = "تمام‌صفحه در دسترس نیست"; });
+  }catch(e){}
+};
+document.addEventListener("fullscreenchange", ()=>{ $("fsBtn").textContent = document.fullscreenElement ? "خروج از تمام‌صفحه" : "تمام‌صفحه"; });
+})();
+</script>
+
+
+</body></html>
